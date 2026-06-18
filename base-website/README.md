@@ -64,11 +64,11 @@ base-website/
 When customizing for a client, search-and-replace these tokens across every HTML/JS/MD file:
 
 ### Identity
-- `[FH_NAME]` — Full funeral home name (e.g., "Martin Family Funeral Home")
+- `[FH_NAME]` — Full funeral home name (e.g., "Example Funeral Home")
 - `[FH_INITIALS]` — 2–3 letter initials for logo mark (e.g., "MF")
 - `[FH_DESCRIPTION]` — Meta description, ~150 chars
-- `[FH_URL]` — Primary URL (e.g., "https://martinfamilyfh.com")
-- `[FH_DOMAIN]` — Bare domain (e.g., "martinfamilyfh.com") — used by the import script
+- `[FH_URL]` — Primary URL (e.g., "https://examplefuneralhome.com")
+- `[FH_DOMAIN]` — Bare domain (e.g., "examplefuneralhome.com") — used by the import script
 - `[FH_FAMILY_LASTNAME]` — Founding family surname
 - `[FH_ADDRESS]`, `[FH_ADDRESS_LINE_1]`, `[FH_ADDRESS_LINE_2]` — Mailing address
 

@@ -295,7 +295,7 @@ Removes the preview markers and configures the live domain. Run when the prospec
 
 ## File Conventions
 
-- All prospect folders use kebab-case slugs (e.g. `martin-family-funeral-home`, not `Martin Family Funeral Home`)
+- All prospect folders use kebab-case slugs (e.g. `example-funeral-home`, not `Example Funeral Home`)
 - Markdown for all docs
 - Prototype = quick demo for sales. Final-build = production code.
 - Never modify files in `templates/` or `base-website/` for a specific prospect — copy first.

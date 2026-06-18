@@ -158,8 +158,8 @@ A subtle SVG pattern at 5–8% opacity (slightly lower than the credit union def
 Three to five example sentences in the chosen voice. These become the reference for every piece of copy in the prototype.
 
 **In-voice (use):**
-1. > [e.g. "The Martin family has been on Maple Street since 1923. Three generations of us have walked the same families through the worst weeks of their lives."]
-2. > [e.g. "We are licensed by the Pennsylvania State Board of Funeral Directors. Our director-in-charge is John Martin Jr. (license #4823), the third generation of Martins to hold this license."]
+1. > [e.g. "The Doe family has been on Maple Street since 1923. Three generations of us have walked the same families through the worst weeks of their lives."]
+2. > [e.g. "We are licensed by the Pennsylvania State Board of Funeral Directors. Our director-in-charge is Jordan Doe Jr. (license #4823), the third generation of Does to hold this license."]
 3. > [e.g. "If you'd like to plan ahead, we don't sell pre-need over the phone. Come sit at the kitchen table with us and we'll walk through it. No paperwork the first time you visit."]
 4. >
 5. >

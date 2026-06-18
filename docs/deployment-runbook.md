@@ -61,11 +61,11 @@ Verify before deployment:
 1. Log into Cloudflare dashboard
 2. Click **Workers & Pages** in left sidebar
 3. Click **Create** → **Pages** tab → **Upload assets**
-4. Project name: `[client-slug]` (e.g., `martin-family-funeral-home`)
+4. Project name: `[client-slug]` (e.g., `example-funeral-home`)
 5. Click **Create project**
 6. Drag and drop the entire `04-final-build/` folder contents
 7. Click **Deploy site**
-8. Wait 30–60 seconds — you'll get a URL like `martin-family-funeral-home.pages.dev`
+8. Wait 30–60 seconds — you'll get a URL like `example-funeral-home.pages.dev`
 
 **Via Wrangler (faster for repeat deploys):**
 
@@ -76,11 +76,11 @@ wrangler pages deploy . --project-name=[client-slug]
 
 ### Phase 3: Custom Domain Setup
 
-The client owns their domain (e.g., `martinfamilyfuneralhome.com`). To point it at the new site:
+The client owns their domain (e.g., `examplefuneralhome.com`). To point it at the new site:
 
 1. In Cloudflare Pages project → **Custom domains** tab
 2. Click **Set up a custom domain**
-3. Enter: `martinfamilyfuneralhome.com` (and `www.martinfamilyfuneralhome.com`)
+3. Enter: `examplefuneralhome.com` (and `www.examplefuneralhome.com`)
 4. Cloudflare shows DNS records that need to be added
 
 **Two scenarios:**
@@ -110,7 +110,7 @@ The client owns their domain (e.g., `martinfamilyfuneralhome.com`). To point it 
 
 ### Phase 5: Email Configuration (If Applicable)
 
-If the client has email at the same domain (e.g., `info@martinfamilyfuneralhome.com`), do NOT change MX records. Only the website-related DNS records (A, CNAME) should change. Verify email still works after DNS changes.
+If the client has email at the same domain (e.g., `info@examplefuneralhome.com`), do NOT change MX records. Only the website-related DNS records (A, CNAME) should change. Verify email still works after DNS changes.
 
 **Funeral-home-specific note:** Some homes route obituary intake or family-contact emails through their domain. Triple-check email continuity before launch — disrupting the flow of family contact emails for even an hour during a launch is a real problem.
 

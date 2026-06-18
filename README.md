@@ -31,21 +31,21 @@ Inside Claude Code, you can give commands like:
 - `new prospect: https://somefuneralhome.com`
   → Claude analyzes their site, fills out the analysis template, adds them to your pipeline. §2 (Community Served & Family Heritage) is the most important section — that's the input that makes each home's site different.
 
-- `generate brief: martin-family-funeral-home`
+- `generate brief: example-funeral-home`
   → Claude produces a polished proposal document you can send to the prospect.
 
 These are workflow prompts for the assistant/operator, not shell commands. The assistant should follow the named steps in order, but must stop for explicit approval whenever the docs call for it, especially before `build prototype`.
 
-- `direct design: martin-family-funeral-home`
+- `direct design: example-funeral-home`
   → Claude produces a design-direction document — palette, typography, imagery direction, microcopy voice — anchored to who this home actually serves. **Required before `build prototype`.** You review and approve before any HTML is written. This is the step that makes each home's site feel different.
 
-- `build prototype: martin-family-funeral-home`
+- `build prototype: example-funeral-home`
   → Claude builds a working demo of the redesigned site you can show in sales calls. Will refuse to start if no approved design direction exists.
 
-- `prepare deployment: martin-family-funeral-home`
+- `prepare deployment: example-funeral-home`
   → After contract is signed, Claude finalizes the build and walks you through deployment.
 
-- `draft outreach: martin-family-funeral-home`
+- `draft outreach: example-funeral-home`
   → Claude writes a personalized cold email referencing specific issues. **You review and send.**
 
 - `update pipeline`
