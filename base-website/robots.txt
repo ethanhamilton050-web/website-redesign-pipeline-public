@@ -1,0 +1,13 @@
+# [FH_NAME] - PREVIEW MODE
+#
+# This robots.txt blocks ALL search engine crawlers because the site
+# is currently in preview/staging on a *.workers.dev or *.pages.dev
+# URL. The intent is that nobody finds this preview through Google,
+# Bing, or any other search engine while it is being reviewed.
+#
+# BEFORE GOING LIVE on the funeral home's real domain, replace this
+# file with the production version that allows crawling. See
+# PRELAUNCH-CHECKLIST.md for the full removal steps.
+
+User-agent: *
+Disallow: /

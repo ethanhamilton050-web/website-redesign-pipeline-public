@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for Grief-Support-page lede figure">
+  <defs>
+    <linearGradient id="ledeGriefBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c8c2b0"/>
+      <stop offset="1" stop-color="#8c8676"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#ledeGriefBg)"/>
+  <g fill="#3d4338" opacity="0.55">
+    <ellipse cx="400" cy="540" rx="500" ry="50"/>
+    <ellipse cx="1200" cy="560" rx="600" ry="56"/>
+  </g>
+  <g fill="#1f261d" opacity="0.75">
+    <path d="M 100 400 Q 140 320 180 400 Z"/>
+    <path d="M 240 410 Q 280 290 320 410 Z"/>
+    <path d="M 380 400 Q 420 310 460 400 Z"/>
+    <path d="M 520 410 Q 560 280 600 410 Z"/>
+    <path d="M 660 400 Q 700 320 740 400 Z"/>
+    <path d="M 800 410 Q 840 290 880 410 Z"/>
+    <path d="M 940 400 Q 980 320 1020 400 Z"/>
+    <path d="M 1080 410 Q 1120 285 1160 410 Z"/>
+    <path d="M 1220 400 Q 1260 315 1300 400 Z"/>
+    <path d="M 1360 410 Q 1400 290 1440 410 Z"/>
+  </g>
+  <text x="800" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#ffffff" opacity="0.78" letter-spacing="0.04em">Placeholder — Grief-Support-page lede figure</text>
+  <text x="800" y="272" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#ffffff" opacity="0.6" letter-spacing="0.1em">restful natural scene · tree line · no people</text>
+</svg>

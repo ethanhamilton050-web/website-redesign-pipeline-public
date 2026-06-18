@@ -1,0 +1,146 @@
+# =============================================================
+# Sveltia CMS configuration — [FH_NAME]
+# =============================================================
+# Form-based editor for obituaries.
+# Saves commit to GitHub; Cloudflare auto-rebuilds (~30 sec).
+# See /admin/README.md for first-time PAT setup.
+# =============================================================
+#
+# Placeholders to substitute when copying this template per prospect:
+#   [FH_GITHUB_USERNAME] — operator's GitHub account (e.g. YOUR_GITHUB_USERNAME)
+#   [FH_REPO_SLUG]       — repo name on GitHub (e.g. norman-dean-website)
+#   [FH_PREVIEW_URL]     — full *.workers.dev or *.pages.dev URL
+#                           (e.g. https://norman-dean-website.your-subdomain.workers.dev)
+
+backend:
+  name: github
+  repo: [FH_GITHUB_USERNAME]/[FH_REPO_SLUG]
+  branch: main
+  base_url: [FH_PREVIEW_URL]
+
+# Where Sveltia stores uploaded images. Maps to the obituary
+# portrait folder the rest of the site already uses.
+media_folder: images/obituaries
+public_folder: /images/obituaries
+
+# Used for the "View Live" link inside Sveltia.
+site_url: [FH_PREVIEW_URL]
+display_url: [FH_PREVIEW_URL]
+logo_url: /images/favicon.svg
+
+show_preview_links: true
+
+# =============================================================
+# Collections — what the operator can edit through the UI.
+# =============================================================
+# Currently a single "file collection" pointing at the existing
+# data/obituaries.json. The "obituaries" array is exposed as a
+# list-of-objects with one entry per deceased person.
+#
+# Future improvement: refactor to a folder collection (one file
+# per obituary in data/obituaries/<id>.json) for better UX with
+# 50+ obituaries. Not required at typical funeral home volume
+# (10–20 active obituaries; older ones in archive).
+# =============================================================
+
+collections:
+  - name: obituary-data
+    label: "Obituaries File"
+    description: "All obituaries live in one file. Each obituary is one entry in the list below."
+    files:
+      - file: "data/obituaries.json"
+        name: "obituaries-list"
+        label: "All Obituaries"
+        format: "json"
+        fields:
+          # Hidden meta fields — preserved on save, not shown in the form.
+          - { name: _comment, label: "Internal comment", widget: hidden, required: false }
+          - { name: _demoNotice, label: "Demo notice", widget: hidden, required: false }
+
+          - name: obituaries
+            label: "Obituaries"
+            label_singular: "Obituary"
+            widget: list
+            summary: "{{fields.name}} — {{fields.birthYear}}–{{fields.deathYear}}"
+            collapsed: true
+            fields:
+              - name: id
+                label: "ID (lowercase, no spaces)"
+                widget: string
+                hint: "Format: YYYY-lastname-firstname, e.g. 2026-jones-mary. Lowercase only, hyphens between words. This is the obituary's URL slug — must be unique."
+                pattern: ['^\d{4}-[a-z]+(-[a-z]+)+$', "Format must be YYYY-lastname-firstname, all lowercase, hyphens only"]
+
+              - name: name
+                label: "Full Name"
+                widget: string
+                hint: "As it should appear at the top of the obituary."
+
+              - name: birthYear
+                label: "Birth Year"
+                widget: number
+                value_type: int
+                min: 1900
+                max: 2030
+
+              - name: deathYear
+                label: "Death Year"
+                widget: number
+                value_type: int
+                min: 1900
+                max: 2030
+
+              - name: deathDate
+                label: "Date of Death"
+                widget: datetime
+                format: "YYYY-MM-DD"
+                date_format: "YYYY-MM-DD"
+                time_format: false
+                picker_utc: false
+                hint: "This field controls the display order — most recent date appears at the top of the obituaries page."
+
+              - name: hometown
+                label: "Hometown / Section of Town"
+                widget: string
+
+              - name: portrait
+                label: "Portrait Photo Filename"
+                widget: string
+                required: false
+                hint: "Filename inside images/obituaries/. Upload the photo via the Media library first, then paste the filename here."
+
+              - name: summary
+                label: "One-line Summary"
+                widget: string
+                hint: "Short, one-sentence summary shown on the obituary card and listing page."
+
+              - name: body
+                label: "Full Obituary Body"
+                widget: text
+                required: false
+                hint: "Multi-paragraph obituary. Press Enter twice to separate paragraphs."
+
+              - name: services
+                label: "Services"
+                label_singular: "Service"
+                widget: list
+                required: false
+                summary: "{{fields.label}} — {{fields.datetime}}"
+                fields:
+                  - name: label
+                    label: "Service Type"
+                    widget: string
+                    hint: "e.g. Visitation, Funeral Mass, Interment, Military Honors"
+                  - name: datetime
+                    label: "When"
+                    widget: string
+                    hint: "Free-text date and time."
+                  - name: location
+                    label: "Where"
+                    widget: string
+                    hint: "Full address."
+
+              - name: family
+                label: "Family / Survivors"
+                widget: text
+                required: false
+                hint: "Short paragraph about surviving family members. Mention predeceased family if relevant."

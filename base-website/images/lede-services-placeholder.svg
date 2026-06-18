@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for Services-page lede figure">
+  <defs>
+    <linearGradient id="ledeSvcBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e0d9c8"/>
+      <stop offset="1" stop-color="#a8a08c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#ledeSvcBg)"/>
+  <g fill="#5d4d3c" opacity="0.55">
+    <rect x="120" y="120" width="240" height="380"/>
+    <rect x="420" y="80" width="240" height="420"/>
+    <rect x="720" y="100" width="240" height="400"/>
+    <rect x="1020" y="80" width="240" height="420"/>
+    <rect x="1320" y="120" width="240" height="380"/>
+  </g>
+  <g fill="#f4e8d0" opacity="0.85">
+    <rect x="160" y="200" width="160" height="240"/>
+    <rect x="460" y="160" width="160" height="280"/>
+    <rect x="760" y="180" width="160" height="260"/>
+    <rect x="1060" y="160" width="160" height="280"/>
+    <rect x="1360" y="200" width="160" height="240"/>
+  </g>
+  <text x="800" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#3d2e23" opacity="0.7" letter-spacing="0.04em">Placeholder — Services-page lede figure</text>
+  <text x="800" y="552" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#3d2e23" opacity="0.55" letter-spacing="0.1em">chapel interior · arched windows · afternoon light</text>
+</svg>

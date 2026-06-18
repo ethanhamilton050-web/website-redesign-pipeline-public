@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Pre-planning at [FH_NAME] is a kitchen-table conversation, not an online form. Call [FH_PHONE_DISPLAY] to schedule.">
+    <title>Plan Ahead | [FH_NAME]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- PREVIEW BANNER — REMOVE BEFORE GOING LIVE. See PRELAUNCH-CHECKLIST.md -->
+    <div class="preview-banner" role="alert">
+        <p class="preview-banner__text">
+            <strong>Preview site &mdash; not the official [FH_NAME] website.</strong>
+            For real services or to reach the funeral home, call <a href="tel:[FH_PHONE]" class="preview-banner__phone">[FH_PHONE_DISPLAY]</a>.
+        </p>
+    </div>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a href="index.html" class="logo" aria-label="[FH_NAME] home">
+                <span class="logo__mark">[FH_INITIALS]</span>
+                <span class="logo__text">[FH_NAME]</span>
+            </a>
+            <nav class="primary-nav" aria-label="Primary">
+                <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="sr-only">Menu</span>
+                    <span class="nav-toggle__bars" aria-hidden="true"></span>
+                </button>
+                <ul id="nav-menu" class="nav-menu">
+                    <li><a href="obituaries.html">Obituaries</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="pre-planning.html" aria-current="page">Plan Ahead</a></li>
+                    <li><a href="grief-support.html">Grief Support</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="about.html">Our Family</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Plan Ahead</p>
+                <h1 class="page-hero__heading">A conversation, not a form.</h1>
+                <p class="page-hero__lede">
+                    Pre-arrangement at this home is a kitchen-table conversation. Nothing is signed online. Nothing is binding until you and the family decide it is. Call [FH_PHONE_DISPLAY] and we will come to you, or you can come to us.
+                </p>
+            </div>
+        </section>
+        <figure class="page-lede-figure">
+            <img src="images/lede-pre-planning-placeholder.svg"
+                 alt="[Describe intended final image — a quiet table, a folded notebook, hands at rest. No people, no transactional imagery.]"
+                 width="1600" height="600" loading="lazy">
+            <figcaption>[Optional caption — one short atmospheric line.]</figcaption>
+        </figure>
+
+        <!-- Structured Q&A, not a marketing essay — per CLAUDE.md build
+             prototype step 9(c). Plain question, plain answer, 6–10
+             questions. No upsell language, no "secure your peace of mind",
+             no fear framing. Each answer should sound like the named
+             director speaking, anchored to the home's actual practice. -->
+        <section class="prose-section">
+            <div class="container prose-section__inner">
+                <article class="prose">
+                    <h2>What does pre-planning involve, exactly?</h2>
+                    <p>
+                        [≤90 words. Walk through what is actually recorded: preferences for service, religious considerations, cemetery, music, readings; what the family comes away with (a written summary kept on file at the home). Plain and concrete — no sales framing.]
+                    </p>
+
+                    <h2>How long does the conversation take?</h2>
+                    <p>
+                        [≤60 words. Honest answer — usually an hour, sometimes two. Name where it happens for THIS home: at the office, at the family's kitchen table, wherever the home actually does it.]
+                    </p>
+
+                    <h2>Do I have to pay now?</h2>
+                    <p>
+                        [≤90 words. No. Planning preferences and pre-funding are separate decisions; many families record preferences without pre-funding, and the plan stays on file regardless. STATE-SPECIFIC NOTE — for NJ prospects, state plainly that NJ pre-need funds sit in an irrevocable trust at a licensed bank under the NJ Prepaid Funeral Trust Act, not at the funeral home. Adapt for other states' pre-need trust law.]
+                    </p>
+
+                    <h2>Can I change my mind later?</h2>
+                    <p>
+                        [≤60 words. Yes — preferences can be revised anytime with a phone call. Explain what happens to pre-need funds if plans change, per state law.]
+                    </p>
+
+                    <h2>What documents should I bring?</h2>
+                    <p>
+                        [≤60 words. Practical list — nothing is required for a first conversation. Helpful if available: vital statistics, veteran's discharge papers (DD-214), cemetery deed if one exists.]
+                    </p>
+
+                    <h2>Should my family be in the meeting?</h2>
+                    <p>
+                        [≤60 words. The home's honest recommendation — usually yes, the people who will carry out the plan should hear it. But it is the planner's choice.]
+                    </p>
+
+                    <h2>What's the difference between pre-need and pre-arrangement?</h2>
+                    <p>
+                        [≤70 words. Pre-arrangement records preferences; pre-need adds funding. Plain definitions, no jargon.]
+                    </p>
+
+                    <h2>Can I pre-plan if I don't live in [LOCATION_1_CITY] right now?</h2>
+                    <p>
+                        [≤60 words. Yes — common for people planning to retire here, or adult children arranging for a parent elsewhere. How the home handles distance: phone, mail, email.]
+                    </p>
+
+                    <h2>What happens to my pre-arrangement if the funeral home changes hands?</h2>
+                    <p>
+                        [≤70 words. The honest, state-law-grounded answer: pre-need funds in a state-regulated trust follow the family, not the firm. Worth answering plainly — multi-generational owners get asked this.]
+                    </p>
+
+                    <h2>How do I start?</h2>
+                    <p>
+                        Call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a>. [DIRECTOR_FIRST_NAME] will answer. We will set up a time. There is no charge for the conversation, and there is no obligation afterward. We will not have you sign a contract through this website, and we will not collect a credit card on this website.
+                    </p>
+                    <p class="prose__cta">
+                        <a href="tel:[FH_PHONE]" class="btn btn--primary">Call [FH_PHONE_DISPLAY]</a>
+                        <a href="contact.html" class="btn btn--ghost">Send a message instead</a>
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer site-footer--scenic">
+        <img class="site-footer__bg"
+             src="images/footer-landscape-placeholder.svg"
+             alt="" aria-hidden="true"
+             width="1920" height="600" loading="lazy">
+        <div class="site-footer__shade" aria-hidden="true"></div>
+        <div class="container">
+            <div class="site-footer__top">
+                <nav aria-label="About">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="about.html">Our Family</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.html#location-1">Visit Us</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Overview</a></li>
+                        <li><a href="services.html#burial">Burial</a></li>
+                        <li><a href="services.html#cremation">Cremation</a></li>
+                        <li><a href="services.html#memorial">Memorial Service</a></li>
+                        <li><a href="all-faiths.html">All Faiths &amp; Cultures</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Pre-Planning">
+                    <h4>Plan Ahead</h4>
+                    <ul>
+                        <li><a href="pre-planning.html">Why Plan Ahead</a></li>
+                        <li><a href="contact.html">Schedule a Conversation</a></li>
+                        <li><a href="tel:[FH_PHONE]">Call [FH_PHONE_DISPLAY]</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Resources">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="obituaries.html">Obituaries</a></li>
+                        <li><a href="grief-support.html">Grief Support</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="services.html#when-a-death-has-occurred">When a Death Has Occurred</a></li>
+                        <li><a href="faq.html#etiquette">Funeral Etiquette</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="site-footer__legal">
+                <div class="legal-info">
+                    <p><strong>[FH_NAME]</strong> · [FH_ADDRESS] · <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a></p>
+                    <p>Licensed by the [STATE] State Board of [Mortuary Science / Funeral Service]. Funeral Director in Charge: [DIRECTOR_NAME], License #[DIRECTOR_LICENSE]. Establishment License #[ESTABLISHMENT_LICENSE].</p>
+                    <p><strong>General Price List:</strong> Our General Price List is available by phone, by email, or in person. Please call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a> or email <a href="mailto:[FH_EMAIL]">[FH_EMAIL]</a> to request a copy.</p>
+                    <p>Built to FTC Funeral Rule disclosure standards (best effort) and WCAG 2.1 AA accessibility standards (best effort).</p>
+                    <p>
+                        <a href="privacy.html">Privacy Policy</a> ·
+                        <a href="accessibility.html">Accessibility</a>
+                    </p>
+                    <p class="legal-info__copyright">© <span id="year"></span> [FH_NAME]. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

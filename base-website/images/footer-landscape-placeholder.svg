@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for footer landscape photo">
+  <defs>
+    <linearGradient id="duskSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e9c4b9"/>
+      <stop offset="0.55" stop-color="#cdb1a6"/>
+      <stop offset="1" stop-color="#a59890"/>
+    </linearGradient>
+    <linearGradient id="duskRidge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7e7c83"/>
+      <stop offset="1" stop-color="#4d4b54"/>
+    </linearGradient>
+    <linearGradient id="duskValley" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#564e52"/>
+      <stop offset="1" stop-color="#332e34"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="600" fill="url(#duskSky)"/>
+  <polygon points="0,360 200,260 380,310 580,220 780,280 1000,210 1220,290 1440,230 1660,300 1920,250 1920,440 0,440" fill="url(#duskRidge)" opacity="0.88"/>
+  <g fill="#ffffff" opacity="0.55">
+    <polygon points="380,310 410,290 440,310"/>
+    <polygon points="780,280 810,255 840,280"/>
+    <polygon points="1220,290 1255,265 1290,290"/>
+    <polygon points="1660,300 1690,275 1720,300"/>
+  </g>
+  <rect y="440" width="1920" height="160" fill="url(#duskValley)"/>
+  <text x="960" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#ffffff" opacity="0.7" letter-spacing="0.04em">Placeholder — replace with dusk landscape footer photo</text>
+  <text x="960" y="552" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#ffffff" opacity="0.55" letter-spacing="0.12em">images/footer-landscape.jpg · royalty-free, soft horizon</text>
+</svg>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Burial, cremation, memorial, and veterans services at [FH_NAME].">
+    <title>Services | [FH_NAME]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- PREVIEW BANNER — REMOVE BEFORE GOING LIVE. See PRELAUNCH-CHECKLIST.md -->
+    <div class="preview-banner" role="alert">
+        <p class="preview-banner__text">
+            <strong>Preview site &mdash; not the official [FH_NAME] website.</strong>
+            For real services or to reach the funeral home, call <a href="tel:[FH_PHONE]" class="preview-banner__phone">[FH_PHONE_DISPLAY]</a>.
+        </p>
+    </div>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a href="index.html" class="logo" aria-label="[FH_NAME] home">
+                <span class="logo__mark">[FH_INITIALS]</span>
+                <span class="logo__text">[FH_NAME]</span>
+            </a>
+            <nav class="primary-nav" aria-label="Primary">
+                <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="sr-only">Menu</span>
+                    <span class="nav-toggle__bars" aria-hidden="true"></span>
+                </button>
+                <ul id="nav-menu" class="nav-menu">
+                    <li><a href="obituaries.html">Obituaries</a></li>
+                    <li><a href="services.html" aria-current="page">Services</a></li>
+                    <li><a href="pre-planning.html">Plan Ahead</a></li>
+                    <li><a href="grief-support.html">Grief Support</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="about.html">Our Family</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">How We Serve Families</p>
+                <h1 class="page-hero__heading">[FH_SERVICES_HEADLINE — e.g. "Burial, cremation, memorial."]</h1>
+                <p class="page-hero__lede">
+                    [≤30 words. What we do, how we do it, and what we do not pretend to do online. The voice should be plainspoken and not over-explain.]
+                </p>
+            </div>
+        </section>
+        <figure class="page-lede-figure">
+            <img src="images/lede-services-placeholder.svg"
+                 alt="[Describe intended final image — chapel interior with light, or a quiet local scene. No people, no caskets, no urns.]"
+                 width="1600" height="600" loading="lazy">
+            <figcaption>[Optional caption — one short atmospheric line.]</figcaption>
+        </figure>
+
+        <section class="prose-section">
+            <div class="container prose-section__inner">
+                <article class="prose">
+                    <section id="burial">
+                        <h2>Burial</h2>
+                        <p>
+                            [≤120 words. What burial services this home offers. Name partner cemeteries. If the home coordinates religious services with specific congregations (Catholic Mass, Jewish burial, Hindu pre-cremation rites, Greek Orthodox, Coptic, etc.), say so concretely.]
+                        </p>
+                        <p>
+                            [≤80 words. The "we adapt" paragraph — for traditions the home has worked with that are not in the previous list. The voice here should be one of humility about ongoing learning rather than a generic "we serve all faiths" claim.]
+                        </p>
+                    </section>
+
+                    <section id="cremation">
+                        <h2>Cremation</h2>
+                        <p>
+                            [≤120 words. The three forms of cremation: <em>direct cremation</em>, <em>cremation with a memorial service</em>, <em>cremation with viewing first</em>. Name them and what they mean in plain terms.]
+                        </p>
+                        <p>
+                            [≤80 words. Tradition-specific cremation accommodations — Hindu pre-cremation rites, Buddhist arrangements, etc. — if the home actually serves these communities. If not, drop the paragraph rather than padding.]
+                        </p>
+                        <p>
+                            [State law clarification — e.g. "[STATE] law does not require a casket for cremation. A simple cremation container is sufficient." We will not pressure any family into a more expensive container than they want.]
+                        </p>
+                    </section>
+
+                    <section id="memorial">
+                        <h2>Memorial Service</h2>
+                        <p>
+                            [≤120 words. A memorial service is a service held without the body present. Sometimes weeks or months after a death; sometimes immediately following a direct cremation. Where memorial services can be held at this home — chapel, parish, congregation, community space, private home.]
+                        </p>
+                        <p>
+                            [≤80 words. The geographically-spread-family case — for families across the country (or across continents), a memorial service often makes more sense than a traditional funeral. Mention livestreaming if the home offers it.]
+                        </p>
+                    </section>
+
+                    <section id="veterans">
+                        <h2>Veterans services</h2>
+                        <p>
+                            [≤100 words. Military honors coordination through the [STATE] Veterans Burial Program. The director's experience filing VA paperwork. What is and is not available — burial allowance, marker, burial flag, rifle salute and flag-folding ceremony. There is no charge for the military-honors ceremony itself.]
+                        </p>
+                        <p>The benefits a veteran's family may be eligible for include:</p>
+                        <ul class="topic-cards" style="grid-template-columns: 1fr; margin-bottom: var(--space-6);">
+                            <li><h3>Burial allowance</h3><p>A partial reimbursement for funeral and burial costs, with the amount depending on whether the death was service-connected. We file the paperwork.</p></li>
+                            <li><h3>Burial flag</h3><p>An American flag drapes the casket or accompanies the urn. The family keeps the flag after the service. Provided at no cost by the VA.</p></li>
+                            <li><h3>Headstones, markers, medallions</h3><p>The VA furnishes a government headstone, marker, or bronze medallion at no cost — for any eligible veteran, whether buried in a national, state, or private cemetery.</p></li>
+                            <li><h3>Presidential Memorial Certificate</h3><p>An engraved paper certificate signed by the current President, honoring the veteran's service. We will request one on the family's behalf.</p></li>
+                            <li><h3>Burial in a national or state cemetery</h3><p>[Name the closest national / state veterans cemeteries — e.g. the closest options are [VETERANS_CEMETERY_1] and [VETERANS_CEMETERY_2]. We arrange transport and coordinate with the cemetery directly.]</p></li>
+                            <li><h3>Survivor benefits</h3><p>Dependency and Indemnity Compensation (DIC), Survivor's Pension, and other family benefits administered through the VA. We can point you to the right intake forms; for individual eligibility you may want a VA-accredited claims agent or a VSO.</p></li>
+                        </ul>
+                        <p>
+                            For full benefit details and forms, the VA's own site is the authoritative resource: <a href="https://www.va.gov/burials-memorials/" target="_blank" rel="noopener noreferrer">va.gov/burials-memorials</a>. We work with what families bring us; if you are unsure what your veteran qualifies for, call us and we will help you figure it out.
+                        </p>
+                    </section>
+
+                    <section id="when-a-death-has-occurred">
+                        <h2>When a death has occurred</h2>
+                        <p>
+                            The first hour after a death is disorienting. Most families have never been through it before. Here is what to do, in plain terms, depending on where the death occurred. Then call us — at any hour — and we will guide the rest.
+                        </p>
+                        <ul class="topic-cards" style="grid-template-columns: 1fr; margin-bottom: var(--space-6);">
+                            <li>
+                                <h3>At a hospital, nursing home, or hospice facility</h3>
+                                <p>The facility's staff handles the immediate notifications. They will ask which funeral home you are working with — give them our name. We coordinate transport from there and call you to schedule an arrangements meeting, usually within twenty-four hours.</p>
+                            </li>
+                            <li>
+                                <h3>At home, under hospice care</h3>
+                                <p>Call the hospice line first. The hospice nurse comes to the home, pronounces the death, and contacts us. There is no need to call 911. Once the hospice has done their part, we come for transport.</p>
+                            </li>
+                            <li>
+                                <h3>At home, not under hospice care</h3>
+                                <p>Call 911. Police and the medical examiner must come first. Once the medical examiner releases the body, the funeral home is contacted. If you have not chosen a funeral home, the medical examiner will ask — give them our name and we take it from there.</p>
+                            </li>
+                            <li>
+                                <h3>Away from home, while traveling</h3>
+                                <p>Call us anyway. We coordinate transportation from anywhere — including from another state or another country — and arrange the necessary paperwork. The cost varies; we explain it plainly when we know the location.</p>
+                            </li>
+                        </ul>
+                        <p>
+                            <strong>What to bring to the arrangements meeting:</strong> the deceased's full legal name, date and place of birth, parents' names (including mother's maiden name), spouse's name if applicable, occupation, education level, social security number, and any military discharge papers (DD-214) if a veteran. If you can also bring a recent photograph and an outfit for the deceased, that is helpful. If you do not have all of these on hand, that is fine — we work with what you bring.
+                        </p>
+                    </section>
+
+                    <section id="pricing">
+                        <h2>Pricing and the General Price List.</h2>
+                        <p>
+                            We do not publish prices on this website. The Federal Trade Commission's Funeral Rule requires us to provide our General Price List (GPL) to anyone who asks for it, and we will. <strong>Please call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a></strong> or email <a href="mailto:[FH_EMAIL]">[FH_EMAIL]</a> and we will send the GPL by email or by mail, or you can come in to pick one up. There is no obligation, no follow-up sales call, and no requirement to provide your name beyond what's needed to send you the document.
+                        </p>
+                        <p>
+                            [≤80 words. Independent vs chain framing where applicable. Be honest about pricing tier — most independent homes are mid-market for their region. Large consolidators often underprice independent homes at the basic-direct-cremation tier; do not pretend otherwise.]
+                        </p>
+                    </section>
+
+                    <p class="prose__cta">
+                        <a href="tel:[FH_PHONE]" class="btn btn--primary">Call [FH_PHONE_DISPLAY]</a>
+                        <a href="all-faiths.html" class="btn btn--ghost">How we work with all faiths and cultures</a>
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer site-footer--scenic">
+        <img class="site-footer__bg"
+             src="images/footer-landscape-placeholder.svg"
+             alt="" aria-hidden="true"
+             width="1920" height="600" loading="lazy">
+        <div class="site-footer__shade" aria-hidden="true"></div>
+        <div class="container">
+            <div class="site-footer__top">
+                <nav aria-label="About">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="about.html">Our Family</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="index.html#location-1">Visit Us</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Overview</a></li>
+                        <li><a href="services.html#burial">Burial</a></li>
+                        <li><a href="services.html#cremation">Cremation</a></li>
+                        <li><a href="services.html#memorial">Memorial Service</a></li>
+                        <li><a href="all-faiths.html">All Faiths &amp; Cultures</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Pre-Planning">
+                    <h4>Plan Ahead</h4>
+                    <ul>
+                        <li><a href="pre-planning.html">Why Plan Ahead</a></li>
+                        <li><a href="contact.html">Schedule a Conversation</a></li>
+                        <li><a href="tel:[FH_PHONE]">Call [FH_PHONE_DISPLAY]</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Resources">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="obituaries.html">Obituaries</a></li>
+                        <li><a href="grief-support.html">Grief Support</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="services.html#when-a-death-has-occurred">When a Death Has Occurred</a></li>
+                        <li><a href="faq.html#etiquette">Funeral Etiquette</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="site-footer__legal">
+                <div class="legal-info">
+                    <p><strong>[FH_NAME]</strong> · [FH_ADDRESS] · <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a></p>
+                    <p>Licensed by the [STATE] State Board of [Mortuary Science / Funeral Service]. Funeral Director in Charge: [DIRECTOR_NAME], License #[DIRECTOR_LICENSE]. Establishment License #[ESTABLISHMENT_LICENSE].</p>
+                    <p><strong>General Price List:</strong> Our General Price List is available by phone, by email, or in person. Please call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a> or email <a href="mailto:[FH_EMAIL]">[FH_EMAIL]</a> to request a copy.</p>
+                    <p>Built to FTC Funeral Rule disclosure standards (best effort) and WCAG 2.1 AA accessibility standards (best effort).</p>
+                    <p>
+                        <a href="privacy.html">Privacy Policy</a> ·
+                        <a href="accessibility.html">Accessibility</a>
+                    </p>
+                    <p class="legal-info__copyright">© <span id="year"></span> [FH_NAME]. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

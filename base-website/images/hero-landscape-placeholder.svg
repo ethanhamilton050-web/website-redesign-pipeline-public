@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for hero landscape photo">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9b9a4"/>
+      <stop offset="0.45" stop-color="#a99e8a"/>
+      <stop offset="1" stop-color="#7d8a7c"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2f4a4a"/>
+      <stop offset="1" stop-color="#1a2828"/>
+    </linearGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5e6a5d"/>
+      <stop offset="1" stop-color="#3e4a3f"/>
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a4536"/>
+      <stop offset="1" stop-color="#1f2a1d"/>
+    </linearGradient>
+  </defs>
+  <rect width="1920" height="900" fill="url(#sky)"/>
+  <polygon points="0,400 220,300 420,360 640,260 880,330 1120,250 1380,340 1620,270 1920,330 1920,560 0,560" fill="url(#ridgeFar)"/>
+  <polygon points="0,470 180,400 360,440 560,360 780,420 1040,360 1280,440 1500,380 1740,430 1920,400 1920,620 0,620" fill="url(#ridgeNear)" opacity="0.92"/>
+  <rect y="560" width="1920" height="340" fill="url(#water)"/>
+  <g opacity="0.45" fill="#7d8a7c">
+    <ellipse cx="540" cy="640" rx="240" ry="14"/>
+    <ellipse cx="1280" cy="660" rx="320" ry="16"/>
+    <ellipse cx="1700" cy="630" rx="180" ry="10"/>
+  </g>
+  <g fill="#0f1812" opacity="0.85">
+    <ellipse cx="240" cy="820" rx="220" ry="46"/>
+    <ellipse cx="900" cy="850" rx="380" ry="52"/>
+    <ellipse cx="1640" cy="830" rx="280" ry="44"/>
+  </g>
+  <text x="960" y="450" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#ffffff" opacity="0.78" letter-spacing="0.04em">Placeholder — replace with landscape hero photo</text>
+  <text x="960" y="490" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#ffffff" opacity="0.65" letter-spacing="0.12em">images/hero-landscape.jpg · royalty-free, regional context</text>
+</svg>

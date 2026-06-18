@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="[FH_DESCRIPTION — ≤155 chars. State the funeral home name, town, and the 24/7 phone number. No marketing slogans.]">
+    <title>[FH_NAME] | Family-Owned Funeral Home in [LOCATION_1_CITY_STATE]</title>
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="[FH_NAME]">
+    <meta property="og:description" content="[FH_DESCRIPTION]">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="[FH_URL]">
+
+    <!-- Fonts: neutral default pair (Source Serif 4 + Inter Tight). The
+         design direction step picks the heritage-appropriate pair —
+         override the link below per design direction §4. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+    <a href="#main" class="skip-link">Skip to main content</a>
+
+    <!-- PREVIEW BANNER — REMOVE BEFORE GOING LIVE. See PRELAUNCH-CHECKLIST.md -->
+    <div class="preview-banner" role="alert">
+        <p class="preview-banner__text">
+            <strong>Preview site &mdash; not the official [FH_NAME] website.</strong>
+            For real services or to reach the funeral home, call <a href="tel:[FH_PHONE]" class="preview-banner__phone">[FH_PHONE_DISPLAY]</a>.
+        </p>
+    </div>
+
+    <main id="main">
+        <!-- Scenic hero — full-bleed regional landscape photo with
+             overlay header (logo + nav) and a left-rail location dock.
+             For homes with 2+ locations, duplicate the .scenic-hero__location-card.
+             Photo MUST be a calming non-people regional landscape — never the
+             building (the building lives in location cards lower on the page),
+             never people, never overlaid text baked into the image.
+             See CLAUDE.md `build prototype` step 7 for the full rule. -->
+        <section class="scenic-hero">
+            <img class="scenic-hero__bg"
+                 src="images/hero-landscape-placeholder.svg"
+                 alt="[Describe the intended final photo — regional landscape that anchors this home to its place: the local mountains/water/horizon/woods. No people, no buildings, no overlaid text.]"
+                 width="1920" height="900" loading="eager" fetchpriority="high">
+            <div class="scenic-hero__shade" aria-hidden="true"></div>
+
+            <header class="site-header site-header--overlay">
+                <div class="container site-header__inner">
+                    <a href="index.html" class="logo" aria-label="[FH_NAME] home" aria-current="page">
+                        <span class="logo__mark">[FH_INITIALS]</span>
+                        <span class="logo__text">[FH_NAME]</span>
+                    </a>
+
+                    <nav class="primary-nav" aria-label="Primary">
+                        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+                            <span class="sr-only">Menu</span>
+                            <span class="nav-toggle__bars" aria-hidden="true"></span>
+                        </button>
+                        <ul id="nav-menu" class="nav-menu">
+                            <li><a href="obituaries.html">Obituaries</a></li>
+                            <li><a href="services.html">Services</a></li>
+                            <li><a href="pre-planning.html">Plan Ahead</a></li>
+                            <li><a href="grief-support.html">Grief Support</a></li>
+                            <li><a href="faq.html">FAQ</a></li>
+                            <li><a href="about.html">Our Family</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </header>
+
+            <div class="container scenic-hero__layout">
+                <!-- Left-rail location dock. For single-location homes,
+                     drop the second card. For homes with 3+ locations,
+                     duplicate the card pattern. -->
+                <aside class="scenic-hero__locations" aria-label="Our location">
+                    <div class="scenic-hero__location-card">
+                        <p class="scenic-hero__location-city">[LOCATION_1_CITY_STATE]</p>
+                        <a href="tel:[LOCATION_1_PHONE]" class="scenic-hero__location-phone">[LOCATION_1_PHONE_DISPLAY]</a>
+                        <a href="#location-1" class="scenic-hero__location-directions">Directions</a>
+                    </div>
+                </aside>
+
+                <div class="scenic-hero__center">
+                    <h1 class="scenic-hero__title">[FH_HERO_HEADLINE — one specific sentence anchored to place + duration. ≤14 words. Italic display serif renders this.]</h1>
+                    <hr class="scenic-hero__rule">
+                    <div class="scenic-hero__actions">
+                        <a href="obituaries.html" class="btn btn--primary">Recent Obituaries</a>
+                        <a href="services.html" class="btn btn--ghost">Our Services</a>
+                    </div>
+                    <!-- 24/7 reassurance. Replace [DIRECTOR_FIRST_NAME] with the
+                         actual person who answers the phone. Drop the block if
+                         the home does not answer 24/7. -->
+                    <div class="scenic-hero__assurance">
+                        <strong>We answer the phone twenty-four hours a day.</strong>
+                        If you call at three in the morning, [DIRECTOR_FIRST_NAME] will pick up. <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Credentials strip. Memberships row between the hero and the
+             obituaries section. Real and earned only — state association,
+             NFDA, regional FDA, any specialty council the home actually
+             belongs to. Drop the section if the home has nothing to display.
+             Never invent affiliations. -->
+        <section class="credentials-strip" aria-label="Memberships and accreditations">
+            <div class="container credentials-strip__inner">
+                <p class="credentials-strip__label">Members of</p>
+                <ul class="credentials-strip__list">
+                    <li><img src="images/credential-1-placeholder.svg" alt="[STATE] Funeral Directors Association" width="280" height="84"></li>
+                    <li><img src="images/credential-2-placeholder.svg" alt="National Funeral Directors Association" width="220" height="84"></li>
+                    <li><img src="images/credential-3-placeholder.svg" alt="[Third credential — drop this li if not applicable]" width="280" height="84"></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Recent obituaries — rendered from data/obituaries.json by
+             js/obituaries.js. Self-hosted, JSON-driven; never linked out
+             to Tribute Archive or any third-party platform. -->
+        <section class="obituaries-recent">
+            <div class="container">
+                <div class="obituaries-recent__header">
+                    <p class="eyebrow">Recent Obituaries</p>
+                    <h2 class="section-heading">[FH_OBITUARIES_HEADING — e.g. "Families we have served this season."]</h2>
+                    <a href="obituaries.html" class="obituaries-recent__view-all">View all obituaries →</a>
+                </div>
+                <div class="obituaries-recent__grid" data-obituaries="recent" data-limit="3">
+                    <noscript>
+                        <p>To view recent obituaries, please <a href="obituaries.html">visit the obituaries page</a> or call us at <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a>.</p>
+                    </noscript>
+                </div>
+            </div>
+        </section>
+
+        <!-- Upcoming services feed — JSON-driven from data/services.json,
+             next 7 days. Past services drop off automatically as datetime
+             passes; no manual cleanup needed. Seed fabricated entries
+             linked to fabricated obituary seeds at build time, per
+             CLAUDE.md build prototype step 9(a). -->
+        <section class="upcoming-services">
+            <div class="container">
+                <div class="upcoming-services__header">
+                    <p class="eyebrow">This Week's Services</p>
+                    <h2 class="section-heading">[FH_UPCOMING_HEADING — e.g. "Visitations and services in the next seven days."]</h2>
+                </div>
+                <div data-services="upcoming" data-days="7">
+                    <noscript>
+                        <p>For current service information, please call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a>.</p>
+                    </noscript>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services. Four cards, ≤20 words each per CLAUDE.md copy-length rule.
+             GPL availability disclosure right below the grid satisfies FTC.
+             Drop the fourth (Plan Ahead) card if the design direction routes
+             pre-planning differently. -->
+        <section class="services">
+            <div class="container">
+                <p class="eyebrow">How We Serve Families</p>
+                <h2 class="section-heading">[FH_SERVICES_HEADING — e.g. "Burial, cremation, memorial, pre-arrangement."]</h2>
+                <div class="services__grid">
+                    <a href="services.html#burial" class="service-card">
+                        <h3>Burial</h3>
+                        <p>[≤20 words. Specific to this home — name a partner cemetery, a ceremony detail, or a tradition the home actually serves.]</p>
+                        <span class="service-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="services.html#cremation" class="service-card">
+                        <h3>Cremation</h3>
+                        <p>[≤20 words. Direct, with memorial, with viewing first — name what's distinctive about how this home handles cremation.]</p>
+                        <span class="service-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="services.html#memorial" class="service-card">
+                        <h3>Memorial Service</h3>
+                        <p>[≤20 words. For families who prefer a service held later, without the body present, or off-site.]</p>
+                        <span class="service-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                    <a href="pre-planning.html" class="service-card">
+                        <h3>Plan Ahead</h3>
+                        <p>[≤20 words. Frame as a kitchen-table conversation, not an online form. Call to schedule, in person or by phone.]</p>
+                        <span class="service-card__arrow" aria-hidden="true">→</span>
+                    </a>
+                </div>
+                <p class="services__gpl">
+                    <strong>Our General Price List</strong> is available by phone, by email, or in person. Call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a> or email <a href="mailto:[FH_EMAIL]">[FH_EMAIL]</a> to request a copy.
+                </p>
+            </div>
+        </section>
+
+        <!-- All Faiths and Cultures (optional homepage block) ----------
+             Use for homes that serve multiple traditions and want to
+             advertise it. Drop the entire section + the all-faiths.html
+             page for single-tradition homes. Rename headings if the
+             home's vocabulary is different (some Jewish homes prefer
+             "All Communities," some interfaith homes prefer "Every
+             Family Welcome"). -->
+        <section class="all-faiths">
+            <div class="container">
+                <p class="eyebrow">All Faiths and Cultures</p>
+                <h2 class="section-heading">[FH_ALL_FAITHS_HEADING — one specific sentence about how this home serves families across traditions. ≤18 words.]</h2>
+                <div class="all-faiths__grid">
+                    <p class="all-faiths__lede">
+                        [≤80 words. Name the actual partner parishes, congregations, temples, mosques. Name the actual ethnic communities the home has served. Specifics earn trust. Avoid generic "we serve all faiths" language.]
+                    </p>
+                    <ul class="all-faiths__list">
+                        <li><strong>[Tradition 1]</strong> · [How the home serves this tradition — partner congregations, accommodations, ceremony details.]</li>
+                        <li><strong>[Tradition 2]</strong> · [How the home serves this tradition.]</li>
+                        <li><strong>[Tradition 3]</strong> · [How the home serves this tradition.]</li>
+                        <li><strong>[Tradition 4]</strong> · [How the home serves this tradition.]</li>
+                        <li><strong>Secular &amp; non-religious</strong> · Memorial gatherings without religious framing.</li>
+                    </ul>
+                </div>
+                <a href="all-faiths.html" class="all-faiths__cta">Read more about how we work with each tradition →</a>
+            </div>
+        </section>
+
+        <!-- Our Family — the founding family / current operator narrative
+             with a portrait. Photo slot is required: historical photo of
+             the founding family OR current director portrait. B&W preferred. -->
+        <section class="our-family">
+            <div class="container our-family__inner">
+                <div class="our-family__content">
+                    <p class="eyebrow">Our Family, Serving Yours</p>
+                    <h2 class="section-heading">[FH_FAMILY_HEADING — name + place. e.g. "The Smith family on Main Street." ≤14 words.]</h2>
+                    <p class="our-family__lede">
+                        [Multi-generational story lede — ≤25 words. Specific names, specific year, specific street if applicable. The About page carries the long version.]
+                    </p>
+                    <a href="about.html" class="btn btn--ghost">Read our family's story</a>
+                </div>
+                <figure class="our-family__media our-family__figure">
+                    <img src="images/founder-portrait-placeholder.svg"
+                         alt="[Describe intended final photo — typically a portrait of the current funeral director, or a historical family portrait]"
+                         width="400" height="500" loading="lazy">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Civic Affiliations (optional homepage block) ----------
+             Civic / fraternal / parish involvement of the funeral
+             directors. Drop the section if the directors have nothing
+             public to display. Real and earned only — Rotary, Kiwanis,
+             Knights of Columbus, parish council, regional FDA past
+             president, etc. The trust signals that chain-template
+             sites entirely lack. -->
+        <section class="civic-affiliations">
+            <div class="container">
+                <p class="eyebrow">[FH_CIVIC_EYEBROW — e.g. "In the Parish Hall, the Rotary, and the Council"]</p>
+                <h2 class="section-heading">[FH_CIVIC_HEADING — e.g. "Where [DIRECTOR_FIRST_NAME] serves outside the funeral home."]</h2>
+                <ul class="civic-affiliations__list">
+                    <li>
+                        <strong>[Affiliation 1 organization]</strong>
+                        <span>[Role / chapter / location]</span>
+                    </li>
+                    <li>
+                        <strong>[Affiliation 2 organization]</strong>
+                        <span>[Role / chapter / location]</span>
+                    </li>
+                    <li>
+                        <strong>[Affiliation 3 organization]</strong>
+                        <span>[Role / chapter / location]</span>
+                    </li>
+                    <li>
+                        <strong>[Affiliation 4 organization]</strong>
+                        <span>[Role / chapter / location]</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Congregations / Cemeteries / Communities Served (optional block) ---
+             Two-column list of partner parishes, congregations, temples,
+             mosques, cemeteries the home most often works with. Drop the
+             section if the home has no public partner list. Rename column
+             headings to match the home's vocabulary (Synagogues & Cemeteries
+             / Temples & Communities / etc.). -->
+        <section class="parishes-served">
+            <div class="container">
+                <div class="parishes-served__header">
+                    <p class="eyebrow">In Our Catchment</p>
+                    <h2 class="section-heading">[FH_PARTNERS_HEADING — e.g. "The congregations and cemeteries we work with most."]</h2>
+                </div>
+                <div class="parishes-served__grid">
+                    <div class="parishes-served__column">
+                        <h3>[Partner column 1 — e.g. "Parishes &amp; congregations" / "Synagogues" / "Temples &amp; community organizations"]</h3>
+                        <ul>
+                            <li>[Partner 1 · location]</li>
+                            <li>[Partner 2 · location]</li>
+                            <li>[Partner 3 · location]</li>
+                            <li>[Partner 4 · location]</li>
+                            <li>[Partner 5 · location]</li>
+                        </ul>
+                    </div>
+                    <div class="parishes-served__column">
+                        <h3>Cemeteries</h3>
+                        <ul>
+                            <li>[Cemetery 1 · location]</li>
+                            <li>[Cemetery 2 · location]</li>
+                            <li>[Cemetery 3 · location]</li>
+                            <li>Veterans cemeteries · upon request</li>
+                            <li>Other regional cemeteries arranged for the family on request</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="parishes-served__note">
+                    We can arrange services at congregations and cemeteries beyond this list. If you don't see your tradition or your cemetery here, please call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a> — chances are we have worked with them or can.
+                </p>
+            </div>
+        </section>
+
+        <!-- Resources / hub-page teasers — image-on-top feature cards.
+             Three real entry points that pull existing-site content into
+             the new prototype rather than linking back out. The labels
+             below are defaults — re-label per home (some homes have a
+             "Veterans" hub, some have a "Community Partners" hub, etc.). -->
+        <section class="feature-cards-section">
+            <div class="container">
+                <p class="eyebrow">Resources for Families</p>
+                <h2 class="section-heading">[FH_RESOURCES_HEADING — e.g. "Guidance, before and after."]</h2>
+                <div class="feature-cards">
+                    <article class="feature-card">
+                        <a href="grief-support.html" class="feature-card__media-link">
+                            <img src="images/feature-1-placeholder.svg"
+                                 alt="[Describe intended final photo — grief-support topic, typically a quiet natural scene]"
+                                 width="640" height="400" loading="lazy">
+                        </a>
+                        <div class="feature-card__body">
+                            <h3><a href="grief-support.html">Grief support</a></h3>
+                            <p>[≤35 words. Specific to this home — name a counselor, a partner program, a grief group at a local congregation.]</p>
+                            <a href="grief-support.html" class="feature-card__more">Read more →</a>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <a href="pre-planning.html" class="feature-card__media-link">
+                            <img src="images/feature-2-placeholder.svg"
+                                 alt="[Describe intended final photo — typically a kitchen-table planning scene or hands at rest]"
+                                 width="640" height="400" loading="lazy">
+                        </a>
+                        <div class="feature-card__body">
+                            <h3><a href="pre-planning.html">Plan ahead</a></h3>
+                            <p>[≤35 words. Frame as a conversation, not a transaction. Call the house, in person or by phone. Nothing binding online.]</p>
+                            <a href="pre-planning.html" class="feature-card__more">Read more →</a>
+                        </div>
+                    </article>
+                    <article class="feature-card">
+                        <a href="services.html#when-a-death-has-occurred" class="feature-card__media-link">
+                            <img src="images/feature-3-placeholder.svg"
+                                 alt="[Describe intended final photo — typically a quiet community scene or local landmark]"
+                                 width="640" height="400" loading="lazy">
+                        </a>
+                        <div class="feature-card__body">
+                            <h3><a href="services.html#when-a-death-has-occurred">When a death has occurred</a></h3>
+                            <p>[≤35 words. The first hour is disorienting — what to do, in plain terms, depending on where the death occurred.]</p>
+                            <a href="services.html#when-a-death-has-occurred" class="feature-card__more">Read more →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials — JSON-driven from data/testimonials.json.
+             Seed entirely fabricated quotes at build time (invented people,
+             real named institutions, observed-and-specific voice register)
+             per CLAUDE.md build prototype step 9(b). Real testimonials only
+             post-signing with explicit per-quote written consent. -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="testimonials__header">
+                    <p class="eyebrow">Families We Have Served</p>
+                    <h2 class="section-heading">[FH_TESTIMONIALS_HEADING — e.g. "Reflections from the families."]</h2>
+                </div>
+                <div data-testimonials="list">
+                    <noscript>
+                        <p>If you would like to talk with us, please call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a>.</p>
+                    </noscript>
+                </div>
+            </div>
+        </section>
+
+        <!-- Locations. Each card carries a building photo (or Street View
+             export as fallback). Drop the second card for single-location
+             homes. The building exterior lives HERE, never as the hero. -->
+        <section class="locations" id="location-1">
+            <div class="container">
+                <p class="eyebrow">Visit Us</p>
+                <h2 class="section-heading">[FH_LOCATIONS_HEADING — e.g. "One home, in [LOCATION_1_CITY]."]</h2>
+                <div class="locations__grid">
+                    <article class="location-card">
+                        <figure class="location-card__media">
+                            <img src="images/location-building-placeholder.svg"
+                                 alt="[FH_NAME] at [LOCATION_1_ADDRESS] — exterior of the building."
+                                 width="640" height="400" loading="lazy">
+                        </figure>
+                        <div class="location-card__body">
+                            <h3>[LOCATION_1_NAME — usually the street address or building name]</h3>
+                            <address>
+                                [LOCATION_1_ADDRESS]<br>
+                                <a href="tel:[LOCATION_1_PHONE]">[LOCATION_1_PHONE_DISPLAY]</a><br>
+                                <a href="mailto:[FH_EMAIL]">[FH_EMAIL]</a>
+                            </address>
+                            <p class="location-card__hours">
+                                <strong>Office hours:</strong> [LOCATION_1_HOURS]<br>
+                                <strong>Available 24 hours a day</strong> by phone for arrangements. [DIRECTOR_FIRST_NAME] will answer.
+                            </p>
+                        </div>
+                    </article>
+                    <!-- Duplicate the .location-card above for additional locations.
+                         Drop this comment block if single-location. -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scenic footer — soft dusk landscape behind the four-column site
+         map. Same regional anchor as the scenic hero, but quieter:
+         lower contrast, more atmosphere. License logged in images/SOURCES.md. -->
+    <footer class="site-footer site-footer--scenic">
+        <img class="site-footer__bg"
+             src="images/footer-landscape-placeholder.svg"
+             alt="" aria-hidden="true"
+             width="1920" height="600" loading="lazy">
+        <div class="site-footer__shade" aria-hidden="true"></div>
+        <div class="container">
+            <div class="site-footer__top">
+                <nav aria-label="About">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="about.html">Our Family</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#location-1">Visit Us</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Services">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="services.html">Overview</a></li>
+                        <li><a href="services.html#burial">Burial</a></li>
+                        <li><a href="services.html#cremation">Cremation</a></li>
+                        <li><a href="services.html#memorial">Memorial Service</a></li>
+                        <li><a href="all-faiths.html">All Faiths &amp; Cultures</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Pre-Planning">
+                    <h4>Plan Ahead</h4>
+                    <ul>
+                        <li><a href="pre-planning.html">Why Plan Ahead</a></li>
+                        <li><a href="contact.html">Schedule a Conversation</a></li>
+                        <li><a href="tel:[FH_PHONE]">Call [FH_PHONE_DISPLAY]</a></li>
+                    </ul>
+                </nav>
+                <nav aria-label="Resources">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="obituaries.html">Obituaries</a></li>
+                        <li><a href="grief-support.html">Grief Support</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="services.html#when-a-death-has-occurred">When a Death Has Occurred</a></li>
+                        <li><a href="faq.html#etiquette">Funeral Etiquette</a></li>
+                        <li><a href="privacy.html">Privacy Policy</a></li>
+                        <li><a href="accessibility.html">Accessibility</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="site-footer__legal">
+                <div class="legal-info">
+                    <p><strong>[FH_NAME]</strong> · [FH_ADDRESS] · <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a></p>
+                    <p>Licensed by the [STATE] State Board of [Mortuary Science / Funeral Service]. Funeral Director in Charge: [DIRECTOR_NAME], License #[DIRECTOR_LICENSE]. Establishment License #[ESTABLISHMENT_LICENSE].</p>
+                    <p><strong>General Price List:</strong> Our General Price List is available by phone, by email, or in person. Please call <a href="tel:[FH_PHONE]">[FH_PHONE_DISPLAY]</a> or email <a href="mailto:[FH_EMAIL]">[FH_EMAIL]</a> to request a copy.</p>
+                    <p>Built to FTC Funeral Rule disclosure standards (best effort) and WCAG 2.1 AA accessibility standards (best effort).</p>
+                    <p>
+                        <a href="privacy.html">Privacy Policy</a> ·
+                        <a href="accessibility.html">Accessibility</a>
+                    </p>
+                    <p class="legal-info__copyright">© <span id="year"></span> [FH_NAME]. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/obituaries-data.js"></script>
+    <script src="js/obituaries.js"></script>
+    <script src="js/services-data.js"></script>
+    <script src="js/services.js"></script>
+    <script src="js/testimonials-data.js"></script>
+    <script src="js/testimonials.js"></script>
+</body>
+</html>

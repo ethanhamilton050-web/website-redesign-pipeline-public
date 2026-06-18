@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for About-page lede figure">
+  <defs>
+    <linearGradient id="ledeAboutBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cfc5b3"/>
+      <stop offset="1" stop-color="#9a8f7c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="600" fill="url(#ledeAboutBg)"/>
+  <rect x="0" y="420" width="1600" height="180" fill="#5d544a" opacity="0.75"/>
+  <g fill="#3a342d" opacity="0.7">
+    <rect x="120" y="280" width="200" height="160"/>
+    <rect x="380" y="240" width="240" height="200"/>
+    <rect x="680" y="260" width="200" height="180"/>
+    <rect x="940" y="220" width="260" height="220"/>
+    <rect x="1260" y="280" width="200" height="160"/>
+  </g>
+  <text x="800" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#ffffff" opacity="0.78" letter-spacing="0.04em">Placeholder — About-page lede figure</text>
+  <text x="800" y="542" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#ffffff" opacity="0.6" letter-spacing="0.1em">streetscape / historical exterior · no people</text>
+</svg>

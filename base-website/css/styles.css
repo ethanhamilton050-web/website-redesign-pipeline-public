@@ -1,0 +1,2987 @@
+/* =========================================================
+   [FH_NAME] — Base Stylesheet
+   Built for: trust, accessibility, performance, dignified restraint
+   Design philosophy: editorial calm, never flashy
+
+   Structure derived from the the reference prototype the area Funeral
+   Service prototype (operator-approved, 2026-05) and made the
+   pipeline-wide base. Every component, section pattern, and
+   responsive behavior has been validated on a real prospect.
+   What's reset to safety-net placeholders below: palette + type.
+   What's preserved: structure, layouts, components, behaviors.
+   ========================================================= */
+
+/* ---------- Design Tokens ---------- */
+/* ============================================================
+   BRAND COLORS — PLACEHOLDER VALUES, MUST OVERRIDE
+   ============================================================
+   The values below are deliberate placeholders (magenta / cyan)
+   that will look visibly broken in any preview. The prototype
+   builder MUST replace them with the palette from
+   prospects/[name]/02b-design-direction.md §3 before shipping.
+
+   Sourcing priority (per CLAUDE.md `direct design`):
+     Tier 1 — Sample from the home's existing website (default, even if generic)
+     Tier 2 — Sample from the home's logo, signage, printed materials
+     Tier 3 — Heritage / community / building / regional context
+     Tier 4 — Tradition baseline (eight variants commented after :root — never ship unmodified)
+
+   If a prototype goes out with magenta visible, step 3 of
+   `build prototype` was skipped. Stop and fix.
+   ============================================================ */
+:root {
+    --color-primary: #FF00FF;       /* PLACEHOLDER — magenta, replace per design direction §3 */
+    --color-primary-dark: #C800C8;  /* PLACEHOLDER */
+    --color-accent: #00FFFF;        /* PLACEHOLDER — cyan, replace per design direction §3 */
+    --color-accent-dark: #00C8C8;   /* PLACEHOLDER — text-safe variant on light bg */
+    --color-accent-light: #66FFFF;  /* PLACEHOLDER — accent text on dark bg */
+
+    /* Neutrals — safe to keep as-is for most palettes; override --color-bg
+       and --color-bg-elevated when the design direction calls for cool ivory,
+       cream, or near-white instead of warm off-white. */
+    --color-ink: #1a1a1a;
+    --color-text: #2c2c2c;
+    --color-text-muted: #5a5a5a;
+    --color-border: #d8d4cc;
+    --color-bg: #fefdfb;            /* Warm off-white — override per design direction */
+    --color-bg-elevated: #f6f2ea;   /* Cream — override per design direction */
+    --color-bg-dark: var(--color-primary);
+
+    /* Typography — neutral default pair. Override per design direction §4.
+       Source Serif 4 + Inter Tight is intentionally generic; the design
+       direction step picks the heritage-appropriate pair (EB Garamond /
+       Cormorant Garamond / IBM Plex / Bitter / Fraunces / Newsreader / etc.). */
+    --font-display: 'Source Serif 4', 'Georgia', serif;
+    --font-body: 'Inter Tight', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    /* Body size base — slightly larger than CU default. The funeral home audience skews older. */
+    --fs-base: 1.0625rem;     /* 17px */
+    --fs-sm: 0.9375rem;       /* 15px */
+    --fs-xs: 0.8125rem;       /* 13px */
+    --fs-lg: 1.1875rem;       /* 19px */
+    --fs-xl: 1.4375rem;       /* 23px */
+    --fs-2xl: 1.875rem;       /* 30px */
+    --fs-3xl: 2.5rem;         /* 40px */
+    --fs-4xl: 3.25rem;        /* 52px */
+
+    /* Spacing */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 0.75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --space-12: 3rem;
+    --space-16: 4rem;
+    --space-24: 6rem;
+
+    /* Layout */
+    --container-max: 1200px;
+    --container-padding: 1.5rem;
+
+    /* Effects — softer than CU defaults; restraint matters here */
+    --radius-sm: 3px;
+    --radius-md: 6px;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08);
+
+    /* Transitions */
+    --transition: 200ms cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+/* ============================================================
+   TIER 4 PALETTE BASELINES — last resort, never ship unmodified.
+   Copy one variant's --color-* lines into :root above.
+   Always shift at least one shade. Verify contrast (4.5:1 body,
+   3:1 large text) against the chosen --color-bg.
+   Type pairings + recommended backgrounds: docs/design-direction-playbook.md.
+   ============================================================
+
+   --- Old-line Anglo-Protestant Heritage (multi-generational, established) ---
+   --color-primary:      #4A352A;   Walnut
+   --color-primary-dark: #2E1F18;   Deep Walnut
+   --color-accent:       #6B2E2A;   Hunter Burgundy
+   --color-accent-dark:  #471D1A;   Deep Burgundy
+   Recommended bg: paper cream #F5EFE3, paired with EB Garamond + Open Sans.
+
+   --- Catholic / Liturgical / Classical ---
+   --color-primary:      #3D2E5C;   Liturgical Purple-Blue
+   --color-primary-dark: #251B3A;   Deep Liturgical
+   --color-accent:       #A08234;   Antique Gold
+   --color-accent-dark:  #6E5621;   Aged Gold
+   Recommended bg: ivory #F4EFE2, paired with Cormorant Garamond + Public Sans.
+
+   --- Reform Jewish / Institutional Restraint ---
+   --color-primary:      #4A352A;   Walnut
+   --color-primary-dark: #2E1F18;   Deep Walnut
+   --color-accent:       #4B5F73;   Slate Blue
+   --color-accent-dark:  #2F3D4A;   Deep Slate
+   Recommended bg: ivory #F4EFE2, paired with IBM Plex Serif + IBM Plex Sans.
+
+   --- Black-Church-Anchored / Dignified Gospel ---
+   --color-primary:      #5C1A1F;   Burgundy Wine
+   --color-primary-dark: #380F13;   Deep Wine
+   --color-accent:       #B8893C;   Gospel Gold
+   --color-accent-dark:  #7E5D26;   Aged Gold
+   Recommended bg: ivory cream #F2EBDA, paired with Fraunces + Source Sans 3.
+
+   --- Modern Minimalist / Cremation-Focused ---
+   --color-primary:      #2A2A2E;   Soft Charcoal
+   --color-primary-dark: #16161A;   Ink
+   --color-accent:       #B85C28;   Terracotta
+   --color-accent-dark:  #834020;   Deep Terracotta
+   Recommended bg: true white #FFFFFF or near-white #F8F8F8, paired with Newsreader + Manrope.
+
+   --- Rural Small-Town / Plainspoken ---
+   --color-primary:      #1E4D3F;   Hunter Green
+   --color-primary-dark: #103226;   Deep Forest
+   --color-accent:       #7C2A22;   Brick Red
+   --color-accent-dark:  #531915;   Deep Brick
+   Recommended bg: clapboard cream #F5F0E2, paired with Bitter + Open Sans.
+
+   --- Greek Orthodox ---
+   --color-primary:      #1F3A6B;   Cobalt
+   --color-primary-dark: #122348;   Deep Cobalt
+   --color-accent:       #A8843C;   Deep Gold
+   --color-accent-dark:  #7A5F26;   Aged Gold
+   Recommended bg: ivory #F4EFE2, paired with Cormorant Garamond + EB Garamond.
+
+   --- Mexican / Latin American Catholic ---
+   --color-primary:      #6B2E2A;   Warm Terracotta-Brown
+   --color-primary-dark: #471D1A;   Deep Brown
+   --color-accent:       #D4A24C;   Marigold
+   --color-accent-dark:  #9C7530;   Deep Marigold
+   Recommended bg: ivory cream #F2EBDA, paired with Fraunces + Open Sans.
+
+   These are starting points — never destinations. Verify all
+   contrast ratios against the chosen background (4.5:1 body,
+   3:1 large text) before approval.
+   ============================================================ */
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+img, picture, video, canvas, svg { display: block; max-width: 100%; }
+input, button, textarea, select { font: inherit; }
+p, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; }
+ul { list-style: none; padding: 0; }
+a { color: var(--color-primary); text-decoration: none; transition: color var(--transition); }
+a:hover { color: var(--color-accent-dark); }
+
+/* ---------- Accessibility ---------- */
+.sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-primary);
+    color: white;
+    padding: var(--space-3) var(--space-6);
+    z-index: 100;
+    text-decoration: none;
+}
+.skip-link:focus { top: 0; color: white; }
+
+*:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 3px;
+    border-radius: 2px;
+}
+
+/* ---------- Layout ---------- */
+.container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 var(--container-padding);
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.18;
+    color: var(--color-ink);
+    letter-spacing: -0.01em;
+}
+
+.eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--space-4);
+}
+
+.section-heading {
+    font-size: var(--fs-3xl);
+    margin-bottom: var(--space-6);
+    max-width: 22ch;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: var(--space-3) var(--space-6);
+    font-weight: 500;
+    font-size: var(--fs-base);
+    border-radius: var(--radius-sm);
+    transition: all var(--transition);
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn--primary {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+.btn--primary:hover {
+    background: var(--color-primary-dark);
+    color: white;
+}
+
+.btn--ghost {
+    background: transparent;
+    color: var(--color-primary);
+    border-color: var(--color-border);
+}
+.btn--ghost:hover {
+    border-color: var(--color-primary);
+    background: var(--color-bg-elevated);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.site-header__inner {
+    max-width: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-ink);
+}
+
+.logo__mark {
+    background: var(--color-primary);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--fs-lg);
+    letter-spacing: -0.02em;
+}
+
+.logo__text {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: var(--fs-lg);
+}
+
+/* ---------- Navigation ---------- */
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nav-toggle__bars,
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--color-ink);
+    margin: 0 auto;
+    transition: transform var(--transition);
+    position: relative;
+}
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+    content: '';
+    position: absolute;
+    left: 0;
+}
+.nav-toggle__bars::before { top: -7px; }
+.nav-toggle__bars::after { top: 7px; }
+
+.nav-menu {
+    display: flex;
+    gap: var(--space-8);
+}
+
+.nav-menu a {
+    color: var(--color-ink);
+    font-weight: 500;
+    font-size: var(--fs-base);
+    padding: var(--space-2) 0;
+    border-bottom: 2px solid transparent;
+    transition: border-color var(--transition);
+}
+.nav-menu a:hover {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-ink);
+}
+
+/* Optional services subnav — small dropdown, scoped to nav items that opt in
+   via .nav-menu__item--has-sub. Drop the dropdown entirely if the design
+   direction calls for a flat 7–9 item primary nav (which is the default). */
+.nav-menu__item--has-sub { position: relative; }
+
+.nav-menu__caret {
+    display: inline-block;
+    margin-left: 0.25em;
+    font-size: 0.75em;
+    transform: translateY(-1px);
+}
+
+.nav-menu__sub {
+    position: absolute;
+    top: 100%;
+    left: -0.75rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    min-width: 220px;
+    padding: var(--space-3) 0;
+    list-style: none;
+    margin: 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-4px);
+    transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+    z-index: 50;
+}
+
+.nav-menu__item--has-sub:hover > .nav-menu__sub,
+.nav-menu__item--has-sub:focus-within > .nav-menu__sub {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-menu__sub li { border-bottom: none; }
+
+.nav-menu__sub a {
+    display: block;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: none;
+    white-space: nowrap;
+    color: var(--color-ink);
+    font-weight: 400;
+}
+.nav-menu__sub a:hover {
+    background: var(--color-bg-alt, rgba(0, 0, 0, 0.04));
+    border-bottom-color: transparent;
+}
+
+/* ---------- Legacy split-layout Hero (kept for override cases) ----------
+   The default homepage pattern is .scenic-hero (full-bleed regional
+   landscape with overlay header + left-rail location dock). This split
+   layout is only used when the design direction §5 explicitly justifies
+   it — e.g., a uniquely photogenic 1880s building where the building
+   IS the hero. Document the override in the design direction. */
+.hero {
+    padding: var(--space-16) 0 var(--space-24);
+    background: var(--color-bg);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: end;
+    position: relative;
+}
+
+@media (min-width: 900px) {
+    .hero__inner {
+        grid-template-columns: 1.5fr 1fr;
+        gap: var(--space-16);
+    }
+}
+
+.hero__heading {
+    font-size: clamp(var(--fs-3xl), 5vw, var(--fs-4xl));
+    line-height: 1.12;
+    margin-bottom: var(--space-6);
+    max-width: 18ch;
+}
+
+.hero__lead {
+    font-size: var(--fs-lg);
+    color: var(--color-text-muted);
+    max-width: 50ch;
+    margin-bottom: var(--space-8);
+}
+
+.hero__actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+}
+
+.hero__trust { display: flex; align-items: flex-end; }
+
+.trust-badge {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    width: 100%;
+}
+
+.trust-badge svg {
+    width: 36px;
+    height: 36px;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+.trust-badge strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+}
+
+.trust-badge span {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.trust-badge a {
+    color: var(--color-primary);
+    font-weight: 500;
+}
+
+/* ---------- Recent Obituaries ---------- */
+.obituaries-recent {
+    padding: var(--space-24) 0;
+    background: var(--color-bg-elevated);
+}
+
+.obituaries-recent__header {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+    align-items: end;
+    margin-bottom: var(--space-12);
+}
+
+@media (min-width: 700px) {
+    .obituaries-recent__header {
+        grid-template-columns: 1fr auto;
+        gap: var(--space-6);
+    }
+}
+
+.obituaries-recent__view-all {
+    font-weight: 500;
+    color: var(--color-accent-dark);
+    align-self: end;
+}
+
+.obituaries-recent__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+}
+
+.obituary-card {
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    transition: border-color var(--transition);
+}
+
+.obituary-card:hover {
+    border-color: var(--color-accent);
+}
+
+.obituary-card__portrait {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+}
+
+.obituary-card__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.obituary-card__portrait--placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+}
+
+.obituary-card__body h3 {
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-1);
+}
+
+.obituary-card__dates {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    margin-bottom: var(--space-3);
+}
+
+.obituary-card__lede {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+    line-height: 1.6;
+}
+
+.obituary-card__link {
+    font-weight: 500;
+    color: var(--color-accent-dark);
+    font-size: var(--fs-sm);
+    margin-top: auto;
+}
+
+/* ---------- Services ---------- */
+.services {
+    padding: var(--space-16) 0;
+}
+
+.services__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-12);
+}
+
+.service-card {
+    display: block;
+    background: var(--color-bg);
+    padding: var(--space-8);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    color: var(--color-ink);
+    transition: all var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    border-color: var(--color-accent);
+    color: var(--color-ink);
+}
+
+.service-card h3 {
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-3);
+}
+
+.service-card p {
+    color: var(--color-text-muted);
+    font-size: var(--fs-base);
+    margin-bottom: var(--space-6);
+}
+
+.service-card__arrow {
+    color: var(--color-accent-dark);
+    font-size: var(--fs-xl);
+    transition: transform var(--transition);
+    display: inline-block;
+}
+
+.service-card:hover .service-card__arrow {
+    transform: translateX(4px);
+}
+
+/* ---------- Our Family ---------- */
+.our-family {
+    padding: var(--space-16) 0;
+    background: var(--color-primary);
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.our-family__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    align-items: center;
+}
+
+@media (min-width: 900px) {
+    .our-family__inner {
+        grid-template-columns: 1.2fr 1fr;
+    }
+}
+
+.our-family .eyebrow {
+    color: var(--color-accent-light);
+}
+
+.our-family .section-heading {
+    color: white;
+}
+
+.our-family__lede {
+    font-size: var(--fs-lg);
+    color: rgba(255, 255, 255, 0.85);
+    max-width: 45ch;
+    margin-bottom: var(--space-8);
+}
+
+.our-family .btn--ghost {
+    color: white;
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.our-family .btn--ghost:hover {
+    border-color: var(--color-accent-light);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+}
+
+/* ---------- Locations ---------- */
+.locations {
+    padding: var(--space-24) 0;
+    background: var(--color-bg-elevated);
+}
+
+.locations__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+}
+
+.location-card {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg);
+    overflow: hidden;
+    transition: border-color var(--transition);
+}
+
+.location-card:hover {
+    border-color: var(--color-accent);
+}
+
+/* Media slot for the building photo (or Street View export). The exterior
+   of the funeral home lives here, anchoring the location card with the
+   actual brick / clapboard / stone of the building. Drop the second
+   .location-card for single-location homes. */
+.location-card__media {
+    margin: 0;
+    background: var(--color-bg-elevated);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.location-card__media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.location-card__body {
+    padding: var(--space-8);
+}
+
+.location-card h3 {
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-4);
+}
+
+.location-card address {
+    font-style: normal;
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-4);
+    line-height: 1.7;
+}
+
+.location-card__hours {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-4);
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* ============================================================
+   ---------- Scenic Hero (homepage default pattern) ----------
+   Full-bleed regional landscape photo with overlaid header
+   (logo + nav) and a left-rail location dock. The reference
+   patterns are Jenkins-Soffe (Salt Lake) and Prout. Photo MUST
+   be a calming non-people regional landscape — never the
+   building (the building lives in the location card lower on
+   the page) and never people, never caskets/urns/hearses,
+   never overlaid text baked into the image.
+   ============================================================ */
+.scenic-hero {
+    position: relative;
+    isolation: isolate;
+    z-index: 5;
+    min-height: clamp(520px, 78vh, 760px);
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.scenic-hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+/* Dark gradient overlay tuned for warm imagery — preserves the photo's
+   character while keeping white text AA contrast. Adjust the rgba()
+   values if the design direction's hero photo has unusual exposure. */
+.scenic-hero__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 20, 20, 0.48) 0%, rgba(20, 20, 20, 0.22) 38%, rgba(20, 20, 20, 0.5) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.scenic-hero__layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(520px, 78vh, 760px);
+    padding: var(--space-16) 0 var(--space-24);
+    gap: var(--space-12);
+}
+
+/* Left-rail location dock pinned to the actual viewport left edge —
+   independent of the .container max-width so it sits flush left on
+   wide displays. Uses absolute positioning relative to the scenic
+   hero (which is the next ancestor with `position: relative`). */
+.scenic-hero__locations {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+}
+
+@media (min-width: 900px) {
+    .scenic-hero__locations {
+        position: absolute;
+        left: var(--space-8);
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+    }
+}
+
+@media (min-width: 1200px) {
+    .scenic-hero__locations {
+        left: var(--space-12);
+    }
+}
+
+.scenic-hero__location-card {
+    border-left: 1px solid rgba(255, 255, 255, 0.55);
+    padding: var(--space-2) 0 var(--space-2) var(--space-4);
+    color: #ffffff;
+}
+
+.scenic-hero__location-city {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: var(--space-2);
+}
+
+.scenic-hero__location-phone {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    color: #ffffff;
+    line-height: 1.1;
+    margin-bottom: var(--space-3);
+    letter-spacing: -0.005em;
+}
+.scenic-hero__location-phone:hover { color: var(--color-accent-light); }
+
+.scenic-hero__location-directions {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: rgba(255, 255, 255, 0.85);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 2px;
+}
+.scenic-hero__location-directions:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* Centered display title. Italics give the heading editorial calm —
+   override font-style on the display heading if the chosen font pair
+   has a weak italic (e.g., some Plex Serif weights). */
+.scenic-hero__center {
+    text-align: center;
+    align-self: center;
+    color: #ffffff;
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.scenic-hero__eyebrow {
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: rgba(255, 255, 255, 0.88);
+    margin-bottom: var(--space-6);
+}
+
+.scenic-hero__title {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(var(--fs-3xl), 6vw, var(--fs-4xl));
+    line-height: 1.1;
+    letter-spacing: -0.005em;
+    color: #ffffff;
+    text-shadow: 0 1px 18px rgba(0, 0, 0, 0.18);
+}
+
+.scenic-hero__rule {
+    width: 60px;
+    height: 1px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.7);
+    margin: var(--space-6) auto;
+}
+
+.scenic-hero__lead {
+    font-size: var(--fs-lg);
+    color: rgba(255, 255, 255, 0.92);
+    max-width: 50ch;
+    margin: 0 auto var(--space-8);
+}
+
+.scenic-hero__actions {
+    display: flex;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Twenty-four-hour reassurance pinned below the title — the "we answer
+   the phone at any hour" promise sits here in white-on-shade. Drop the
+   block if the home does not answer 24/7 (rare). */
+.scenic-hero__assurance {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: var(--fs-sm);
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.scenic-hero__assurance strong {
+    display: block;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-lg);
+    color: #ffffff;
+    margin-bottom: var(--space-1);
+}
+
+.scenic-hero__assurance a {
+    color: var(--color-accent-light);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+}
+.scenic-hero__assurance a:hover {
+    color: #ffffff;
+    border-bottom-color: #ffffff;
+}
+
+/* ---------- Site header overlay modifier ----------
+   Used on the homepage where the header sits inside the scenic-hero.
+   Logo and nav switch to white. The header is fixed to the viewport
+   so it stays pinned as the user scrolls — js/main.js toggles
+   `is-pinned` once the user scrolls past the top of the page, which
+   swaps it from transparent-white to solid-bg-with-dark-text. */
+.site-header--overlay {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    transition: background var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+.site-header--overlay .logo,
+.site-header--overlay .logo__text { color: #ffffff; transition: color var(--transition); }
+
+.site-header--overlay .logo__mark {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: #ffffff;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.site-header--overlay .nav-menu a {
+    color: #ffffff;
+    font-style: italic;
+    transition: color var(--transition);
+}
+.site-header--overlay .nav-menu a:hover {
+    border-bottom-color: rgba(255, 255, 255, 0.7);
+    color: #ffffff;
+}
+
+/* Dropdown panel sits on a light background even when header is overlay —
+   force dark ink + roman so its items stay legible. */
+.site-header--overlay .nav-menu__sub a {
+    color: var(--color-ink);
+    font-style: normal;
+}
+.site-header--overlay .nav-menu__sub a:hover {
+    color: var(--color-ink);
+    border-bottom-color: transparent;
+}
+
+.site-header--overlay .nav-toggle__bars,
+.site-header--overlay .nav-toggle__bars::before,
+.site-header--overlay .nav-toggle__bars::after { background: #ffffff; transition: background var(--transition); }
+
+/* Pinned state — once the user scrolls past ~80px the header swaps
+   to solid bg with the dark logo + nav, matching inner-page
+   .site-header. Toggled by js/main.js on scroll. */
+.site-header--overlay.is-pinned {
+    background: var(--color-bg);
+    border-bottom-color: var(--color-border);
+    box-shadow: var(--shadow-md);
+}
+
+.site-header--overlay.is-pinned .logo,
+.site-header--overlay.is-pinned .logo__text { color: var(--color-ink); }
+
+.site-header--overlay.is-pinned .logo__mark {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #ffffff;
+}
+
+.site-header--overlay.is-pinned .nav-menu a { color: var(--color-ink); font-style: normal; }
+.site-header--overlay.is-pinned .nav-menu a:hover {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-ink);
+}
+
+.site-header--overlay.is-pinned .nav-toggle__bars,
+.site-header--overlay.is-pinned .nav-toggle__bars::before,
+.site-header--overlay.is-pinned .nav-toggle__bars::after { background: var(--color-ink); }
+
+/* ---------- Credentials strip ----------
+   Memberships row between the hero and the obituaries section.
+   Real and earned only — state association, NFDA, regional FDA,
+   any specialty council the home actually belongs to. Drop the
+   section entirely if the home has nothing to display. Never
+   invent affiliations. */
+.credentials-strip {
+    padding: var(--space-12) 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.credentials-strip__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    text-align: center;
+}
+
+@media (min-width: 700px) {
+    .credentials-strip__inner {
+        flex-direction: row;
+        justify-content: center;
+        gap: var(--space-12);
+        text-align: left;
+    }
+}
+
+.credentials-strip__label {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--color-text-muted);
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.credentials-strip__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-12);
+}
+
+.credentials-strip__list li {
+    display: flex;
+    align-items: center;
+}
+
+.credentials-strip__list img {
+    height: 76px;
+    width: auto;
+    opacity: 0.92;
+    transition: opacity var(--transition), filter var(--transition), transform var(--transition);
+}
+
+.credentials-strip__list img:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+/* ---------- Feature cards (image-on-top hub teasers) ----------
+   Standard pattern for grief support, plan-ahead, and local-resources
+   teasers on the homepage and at the head of hub pages. Replaces flat
+   link-list patterns with image-on-top cards that pull in real content
+   from the existing site rather than linking back to the FuneralTech /
+   FuneralOne / CFS / FrontRunner CMS. */
+.feature-cards-section {
+    padding: var(--space-24) 0;
+    background: var(--color-bg);
+}
+
+.feature-cards-section .section-heading {
+    margin-bottom: var(--space-12);
+}
+
+.feature-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+}
+
+@media (min-width: 700px) {
+    .feature-cards {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    }
+}
+
+.feature-card {
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color var(--transition), transform var(--transition);
+}
+
+.feature-card:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-2px);
+}
+
+.feature-card__media-link {
+    display: block;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.feature-card__media-link img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: opacity var(--transition);
+}
+
+.feature-card__media-link:hover img { opacity: 0.92; }
+
+.feature-card__body {
+    padding: var(--space-6) var(--space-6) var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+}
+
+.feature-card__body h3 {
+    font-size: var(--fs-xl);
+    margin: 0;
+}
+
+.feature-card__body h3 a {
+    color: var(--color-primary);
+    border-bottom: 1px solid transparent;
+}
+
+.feature-card__body h3 a:hover {
+    border-bottom-color: var(--color-accent);
+    color: var(--color-primary-dark);
+}
+
+.feature-card__body p {
+    color: var(--color-text);
+    font-size: var(--fs-base);
+    margin: 0;
+    line-height: 1.6;
+}
+
+.feature-card__more {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    font-weight: 500;
+    color: var(--color-accent-dark);
+    font-size: var(--fs-sm);
+    align-self: flex-start;
+}
+
+/* ---------- Map embed (Google Maps iframe + caption) ----------
+   Used on contact.html and any "find us" surface. The iframe is
+   wrapped in a card with a thin border and a caption below; the
+   caption typically carries the directions / wheelchair-access /
+   parking copy that used to live in a separate Directions block. */
+.map-embed {
+    margin-top: var(--space-12);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    background: var(--color-bg);
+}
+
+.map-embed iframe {
+    display: block;
+    width: 100%;
+    border: 0;
+    background: var(--color-bg-elevated);
+}
+
+.map-embed__caption {
+    padding: var(--space-6) var(--space-8);
+    color: var(--color-text);
+    font-size: var(--fs-sm);
+    line-height: 1.65;
+    border-top: 1px solid var(--color-border);
+    margin: 0;
+}
+
+.map-embed__caption a {
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid transparent;
+    font-weight: 500;
+}
+
+.map-embed__caption a:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* ---------- Directory grid (real local data, not link lists) ----------
+   For hotels, florists, partner cemeteries, monument dealers — embed
+   actual names, addresses, phones as cards on the resources page rather
+   than linking out to the existing CMS's directory pages. */
+.directory-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-8);
+    list-style: none;
+    padding: 0;
+}
+
+@media (min-width: 700px) {
+    .directory-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.directory-grid li {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-4) var(--space-6);
+    background: var(--color-bg-elevated);
+    border-left: 2px solid var(--color-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.directory-grid li strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--fs-base);
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+    font-weight: 600;
+}
+
+.directory-grid__detail {
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    line-height: 1.55;
+    display: block;
+}
+
+.directory-grid__meta {
+    font-size: var(--fs-xs);
+    color: var(--color-text-muted);
+    margin-top: var(--space-1);
+    display: block;
+    letter-spacing: 0.02em;
+}
+
+.directory-grid li a {
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid transparent;
+}
+
+.directory-grid li a:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* ---------- Topic cards (text-only article paraphrases) ----------
+   Use on grief-support / planning hubs when restraint is the move
+   or no image is available. */
+.topic-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-8);
+    list-style: none;
+    padding: 0;
+}
+
+@media (min-width: 700px) {
+    .topic-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.topic-cards > li {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-6);
+    background: var(--color-bg-elevated);
+    border-left: 2px solid var(--color-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.topic-cards h3 {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    color: var(--color-ink);
+    margin: 0 0 var(--space-2);
+    font-weight: 600;
+}
+
+.topic-cards p {
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.topic-cards p + p { margin-top: var(--space-3); }
+
+.topic-cards blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    border-left: none;
+    background: transparent;
+    padding: var(--space-3) 0 0;
+    margin: var(--space-3) 0 0;
+    line-height: 1.55;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    background: var(--color-primary-dark);
+    color: rgba(255, 255, 255, 0.8);
+    padding: var(--space-16) 0 var(--space-8);
+    font-size: var(--fs-sm);
+}
+
+.site-footer__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+    padding-bottom: var(--space-12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 700px) {
+    .site-footer__top {
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+    }
+}
+
+.site-footer__brand {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+}
+
+.logo__mark--footer {
+    background: var(--color-accent);
+    color: var(--color-primary-dark);
+}
+
+.site-footer__brand p {
+    color: white;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    line-height: 1.3;
+}
+
+.site-footer__brand span {
+    font-size: var(--fs-sm);
+    color: rgba(255, 255, 255, 0.6);
+    font-family: var(--font-body);
+}
+
+.site-footer h4 {
+    color: white;
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+}
+
+.site-footer ul li {
+    margin-bottom: var(--space-2);
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.75);
+}
+.site-footer a:hover {
+    color: var(--color-accent);
+}
+
+.site-footer__legal {
+    padding-top: var(--space-8);
+}
+
+.legal-info p {
+    margin-bottom: var(--space-3);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: var(--fs-xs);
+    line-height: 1.7;
+}
+
+.legal-info p strong {
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.legal-info__copyright {
+    margin-top: var(--space-4);
+}
+
+/* ============================================================
+   ---------- Scenic Footer (default site-wide pattern) ----------
+   Soft dusk regional landscape behind the four-column site map.
+   Same regional anchor as the scenic hero, but quieter: lower
+   contrast, more atmosphere. Italic display-serif h4s mirror the
+   editorial calm of the homepage hero.
+   ============================================================ */
+.site-footer--scenic {
+    position: relative;
+    isolation: isolate;
+    background: var(--color-primary-dark);
+    overflow: hidden;
+}
+
+.site-footer__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+    z-index: -2;
+    opacity: 0.7;
+}
+
+.site-footer__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(20, 20, 20, 0.6) 0%, rgba(20, 20, 20, 0.35) 60%, rgba(20, 20, 20, 0.6) 100%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.site-footer--scenic h4 {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-weight: 400;
+    font-size: var(--fs-xl);
+    text-transform: none;
+    letter-spacing: 0;
+    color: #ffffff;
+    margin-bottom: var(--space-6);
+}
+
+.site-footer--scenic .site-footer__top {
+    border-bottom-color: rgba(255, 255, 255, 0.18);
+}
+
+.site-footer--scenic ul li { margin-bottom: var(--space-3); }
+
+.site-footer--scenic a {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    color: rgba(255, 255, 255, 0.82);
+}
+.site-footer--scenic a:hover {
+    color: var(--color-accent-light);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* ---------- Hero Media (figure on the right of hero__content) ----------
+   Only used when the legacy split-layout .hero is in play (override case). */
+.hero__media {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .hero__media {
+        display: block;
+        grid-row: 1;
+        grid-column: 2;
+    }
+    .hero__content { grid-row: 1; grid-column: 1; }
+    .hero__trust   { grid-row: 2; grid-column: 1 / -1; }
+    .hero__inner   { align-items: start; }
+}
+
+.hero__figure {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+    background: var(--color-bg-elevated);
+}
+
+.hero__figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero__caption {
+    font-family: var(--font-display);
+    font-size: var(--fs-sm);
+    font-style: italic;
+    color: var(--color-text-muted);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-bg-elevated);
+    border-top: 1px solid var(--color-border);
+}
+
+/* ---------- Services: General Price List disclosure ---------- */
+.services__gpl {
+    margin-top: var(--space-12);
+    padding: var(--space-6);
+    background: var(--color-bg-elevated);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    max-width: 70ch;
+}
+
+.services__gpl strong {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+.services__gpl a {
+    color: var(--color-accent-dark);
+    font-weight: 500;
+    border-bottom: 1px solid var(--color-border);
+}
+.services__gpl a:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* ---------- All Faiths and Cultures (homepage block) ----------
+   Optional homepage block for homes that serve multiple traditions.
+   Drop the section entirely if the home is single-tradition. Rename
+   class hooks (.all-faiths, etc.) only if the design direction calls
+   for it — the existing class names work for most multi-faith homes. */
+.all-faiths {
+    padding: var(--space-16) 0;
+    background: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+}
+
+.all-faiths__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+    margin-top: var(--space-8);
+    align-items: start;
+}
+
+@media (min-width: 800px) {
+    .all-faiths__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-16);
+    }
+}
+
+.all-faiths__lede {
+    font-size: var(--fs-lg);
+    color: var(--color-text);
+    line-height: 1.65;
+    max-width: 50ch;
+}
+
+.all-faiths__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    border-left: 2px solid var(--color-accent);
+    padding-left: var(--space-6);
+}
+
+.all-faiths__list li {
+    color: var(--color-text);
+    font-size: var(--fs-base);
+    line-height: 1.6;
+}
+
+.all-faiths__list strong {
+    font-family: var(--font-display);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: var(--fs-lg);
+    display: block;
+    margin-bottom: var(--space-1);
+}
+
+.all-faiths__cta {
+    display: inline-block;
+    margin-top: var(--space-12);
+    font-weight: 500;
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 2px;
+}
+.all-faiths__cta:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* ---------- Our Family Media (portrait on the right) ---------- */
+.our-family__media {
+    display: none;
+}
+
+@media (min-width: 900px) {
+    .our-family__media {
+        display: block;
+    }
+}
+
+.our-family__figure {
+    margin: 0;
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    border: 4px solid rgba(255, 255, 255, 0.1);
+}
+
+.our-family__figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ---------- Civic Affiliations ----------
+   Optional homepage block — civic / fraternal / parish involvement of
+   the funeral directors. Drop the section entirely if the directors
+   have nothing public to display. Real and earned only. */
+.civic-affiliations {
+    padding: var(--space-24) 0;
+    background: var(--color-bg);
+}
+
+.civic-affiliations__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-6);
+    margin-top: var(--space-12);
+}
+
+.civic-affiliations__list li {
+    padding: var(--space-6);
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-bg-elevated);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+.civic-affiliations__list strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    color: var(--color-ink);
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+}
+
+.civic-affiliations__list span {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+}
+
+/* ---------- Congregations / Cemeteries / Communities Served ----------
+   Two-column list of partner parishes, congregations, temples, mosques,
+   cemeteries the home most often works with. The "parishes-served" class
+   name is historical (the original reference home was Catholic-anchored);
+   it works equally well for any tradition's partner list. Rename the
+   section's <h3> headings per design direction (Congregations &
+   Cemeteries / Synagogues & Cemeteries / Temples & Communities Served /
+   etc.). Drop the section if the home has no public partner list. */
+.parishes-served {
+    padding: var(--space-24) 0;
+    background: var(--color-bg-elevated);
+}
+
+.parishes-served__header {
+    margin-bottom: var(--space-12);
+}
+
+.parishes-served__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-12);
+}
+
+@media (min-width: 800px) {
+    .parishes-served__grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-16);
+    }
+}
+
+.parishes-served__column h3 {
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-accent);
+    color: var(--color-ink);
+}
+
+.parishes-served__column ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.parishes-served__column li {
+    color: var(--color-text);
+    font-size: var(--fs-base);
+    line-height: 1.55;
+    padding-left: var(--space-4);
+    position: relative;
+}
+
+.parishes-served__column li::before {
+    content: '·';
+    position: absolute;
+    left: 0;
+    color: var(--color-accent-dark);
+    font-weight: 700;
+}
+
+.parishes-served__note {
+    margin-top: var(--space-12);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    max-width: 70ch;
+    line-height: 1.65;
+}
+
+.parishes-served__note a {
+    color: var(--color-accent-dark);
+    font-weight: 500;
+    border-bottom: 1px solid var(--color-border);
+}
+.parishes-served__note a:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+/* ---------- Inner-page Hero (about, services, all-faiths, etc.) ---------- */
+.page-hero {
+    padding: var(--space-16) 0 var(--space-12);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.page-hero__heading {
+    font-size: clamp(var(--fs-2xl), 4vw, var(--fs-3xl));
+    line-height: 1.15;
+    margin-bottom: var(--space-6);
+    max-width: 22ch;
+}
+
+.page-hero__lede {
+    font-size: var(--fs-lg);
+    color: var(--color-text-muted);
+    max-width: 60ch;
+    line-height: 1.55;
+}
+
+/* Page-lede figure — a wide image that sits between .page-hero and the
+   long-form prose-section on inner pages. Crop is 16:6 so it reads as
+   atmospheric, not as a hero. Each inner page picks a relevant image
+   per design direction §5 (no people, no caskets/urns, no overlay text). */
+.page-lede-figure {
+    margin: 0;
+    padding: 0;
+    background: var(--color-bg-elevated);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.page-lede-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 6;
+    object-fit: cover;
+}
+
+.page-lede-figure figcaption {
+    padding: var(--space-3) var(--container-padding);
+    max-width: var(--container-max);
+    margin: 0 auto;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+/* ---------- Long-form prose page (about, plan-ahead, all-faiths) ---------- */
+.prose-section {
+    padding: var(--space-24) 0;
+    background: var(--color-bg);
+}
+
+.prose-section__inner {
+    max-width: 760px;
+}
+
+.prose h2 {
+    font-size: var(--fs-2xl);
+    margin-top: var(--space-16);
+    margin-bottom: var(--space-6);
+    line-height: 1.2;
+    max-width: 26ch;
+}
+
+.prose h2:first-child {
+    margin-top: 0;
+}
+
+.prose h3 {
+    font-size: var(--fs-xl);
+    margin-top: var(--space-12);
+    margin-bottom: var(--space-4);
+}
+
+.prose p {
+    font-size: var(--fs-base);
+    line-height: 1.75;
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+    max-width: 68ch;
+}
+
+.prose p em {
+    font-style: italic;
+    color: var(--color-ink);
+}
+
+.prose a:not(.btn) {
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 500;
+}
+
+.prose a:not(.btn):hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.prose ul, .prose ol {
+    margin-bottom: var(--space-6);
+    padding-left: var(--space-6);
+    max-width: 68ch;
+}
+
+.prose ul li, .prose ol li {
+    line-height: 1.7;
+    margin-bottom: var(--space-3);
+    color: var(--color-text);
+    list-style: disc;
+}
+
+.prose ol li {
+    list-style: decimal;
+}
+
+.prose__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--color-border);
+}
+
+.prose blockquote {
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-4) var(--space-6);
+    margin: var(--space-8) 0;
+    background: var(--color-bg-elevated);
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    line-height: 1.55;
+    font-style: italic;
+    color: var(--color-text);
+    max-width: 60ch;
+}
+
+/* ---------- Contact Section (contact.html) ---------- */
+.contact-section {
+    padding: var(--space-24) 0;
+    background: var(--color-bg);
+}
+
+.contact-section__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-16);
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .contact-section__inner {
+        grid-template-columns: 1fr 1.2fr;
+        gap: var(--space-24);
+    }
+}
+
+.contact-section__details .section-heading {
+    font-size: var(--fs-2xl);
+    margin-bottom: var(--space-8);
+}
+
+.contact-details {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-bottom: var(--space-8);
+}
+
+.contact-details dt {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-accent-dark);
+    margin-bottom: var(--space-2);
+    font-weight: 600;
+}
+
+.contact-details dd {
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.contact-details dd a {
+    color: var(--color-text);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.contact-details dd a:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.contact-details__primary {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    font-weight: 600;
+    color: var(--color-primary) !important;
+    border-bottom: none !important;
+}
+
+.contact-details__primary:hover {
+    color: var(--color-primary-dark) !important;
+}
+
+.contact-section__note {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.65;
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border);
+    max-width: 50ch;
+}
+
+/* ---------- Contact Form ---------- */
+.contact-form {
+    background: var(--color-bg-elevated);
+    padding: var(--space-12);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+}
+
+.contact-form .section-heading {
+    font-size: var(--fs-2xl);
+    margin-bottom: var(--space-4);
+}
+
+.contact-form__lede {
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    line-height: 1.6;
+    max-width: 50ch;
+}
+
+.contact-form__lede strong {
+    color: var(--color-ink);
+}
+
+.form-row {
+    margin-bottom: var(--space-6);
+}
+
+.form-row label {
+    display: block;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.02em;
+}
+
+.form-row__hint {
+    font-weight: 400;
+    color: var(--color-text-muted);
+    font-size: var(--fs-xs);
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-base);
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition);
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    border-color: var(--color-primary);
+    outline: 2px solid var(--color-primary);
+    outline-offset: 1px;
+}
+
+.form-row textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+/* Honeypot — off-screen for both sighted and screen-reader users.
+   Bots fill it; server rejects submissions where it is non-empty. */
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.contact-form__privacy {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-bottom: var(--space-6);
+    padding: var(--space-4);
+    background: var(--color-bg);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+}
+
+/* ---------- Obituaries Archive (obituaries.html) ---------- */
+.obituaries-archive {
+    padding: var(--space-16) 0 var(--space-24);
+    background: var(--color-bg);
+}
+
+.obituaries-archive__intro {
+    background: var(--color-bg-elevated);
+    border-left: 3px solid var(--color-accent);
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-sm);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    line-height: 1.65;
+    margin-bottom: var(--space-12);
+    max-width: 70ch;
+}
+
+.obituaries-archive__intro strong {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 600;
+}
+
+.obituaries-archive__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-6);
+}
+
+.obituaries-archive__footer {
+    margin-top: var(--space-16);
+    padding: var(--space-12);
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.obituaries-archive__footer p {
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    line-height: 1.65;
+    max-width: 60ch;
+    margin: 0 auto var(--space-6);
+}
+
+.obituaries-archive__help {
+    margin-top: var(--space-16);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+}
+
+.obituaries-archive__help .section-heading {
+    font-size: var(--fs-2xl);
+    margin-bottom: var(--space-6);
+}
+
+.obituaries-archive__help p {
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+    max-width: 70ch;
+}
+
+.obituaries-archive__help a {
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 500;
+}
+
+.obituaries-archive__help a:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.obituaries-archive__help strong {
+    color: var(--color-ink);
+}
+
+/* ---------- Obituaries Archive — Controls (search + year filter) ---------- */
+.obituaries-archive__controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-3);
+    align-items: center;
+    margin-bottom: var(--space-8);
+    padding: var(--space-4);
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+}
+
+.obituaries-archive__search-label {
+    display: block;
+}
+
+.obituaries-archive__search {
+    width: 100%;
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition);
+}
+
+.obituaries-archive__search:focus {
+    outline: none;
+    border-color: var(--color-accent-dark);
+    box-shadow: 0 0 0 3px rgba(0, 200, 200, 0.18);
+}
+
+.obituaries-archive__year-label {
+    display: block;
+}
+
+.obituaries-archive__year {
+    padding: var(--space-3) var(--space-4);
+    font-family: var(--font-body);
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.obituaries-archive__year:focus {
+    outline: none;
+    border-color: var(--color-accent-dark);
+    box-shadow: 0 0 0 3px rgba(0, 200, 200, 0.18);
+}
+
+.obituaries-archive__count {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+.obituaries-archive__empty {
+    padding: var(--space-12);
+    text-align: center;
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+    color: var(--color-text-muted);
+}
+
+.obituaries-archive__empty p {
+    margin-bottom: var(--space-3);
+    line-height: 1.6;
+}
+
+.obituaries-archive__empty p:last-child {
+    margin-bottom: 0;
+}
+
+.obituaries-archive__noscript,
+.obituary-detail__noscript {
+    padding: var(--space-6);
+    background: var(--color-bg-elevated);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--space-8);
+    line-height: 1.6;
+}
+
+.obituaries-error {
+    padding: var(--space-8);
+    background: var(--color-bg-elevated);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--radius-sm);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+
+.obituaries-error p {
+    margin-bottom: var(--space-3);
+}
+
+.obituaries-error p:last-child {
+    margin-bottom: 0;
+}
+
+/* Make the card heading clickable but keep the heading look. */
+.obituary-card__body h3 a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition);
+}
+
+.obituary-card__body h3 a:hover,
+.obituary-card__body h3 a:focus {
+    border-bottom-color: var(--color-accent);
+    outline: none;
+}
+
+.obituary-card__hometown {
+    color: var(--color-text-muted);
+    font-style: italic;
+}
+
+/* ---------- Obituary Detail Page (obituary.html) ---------- */
+.obituary-detail-wrap {
+    padding: var(--space-16) 0 var(--space-24);
+    background: var(--color-bg);
+}
+
+.obituary-detail {
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.obituary-detail__header {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-8);
+    align-items: center;
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.obituary-detail__portrait {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--color-bg-elevated);
+    border: 1px solid var(--color-border);
+    flex-shrink: 0;
+}
+
+.obituary-detail__portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.obituary-detail__portrait--placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--color-text-muted);
+    font-family: var(--font-display);
+    font-size: 4rem;
+    font-weight: 600;
+}
+
+.obituary-detail__heading-block .eyebrow {
+    margin-bottom: var(--space-2);
+}
+
+.obituary-detail__heading-block h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-3xl);
+    color: var(--color-ink);
+    line-height: 1.15;
+    margin-bottom: var(--space-2);
+}
+
+.obituary-detail__dates {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-1);
+}
+
+.obituary-detail__hometown {
+    font-size: var(--fs-base);
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin: 0;
+}
+
+.obituary-detail__body {
+    margin-bottom: var(--space-12);
+}
+
+.obituary-detail__body p {
+    font-size: var(--fs-lg);
+    line-height: 1.75;
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+    max-width: 65ch;
+}
+
+.obituary-detail__services {
+    margin-bottom: var(--space-12);
+    padding: var(--space-8);
+    background: var(--color-bg-elevated);
+    border-radius: var(--radius-md);
+}
+
+.obituary-detail__services h2 {
+    font-size: var(--fs-2xl);
+    margin-bottom: var(--space-6);
+    color: var(--color-ink);
+}
+
+.obituary-services-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-6);
+}
+
+.obituary-services-list li {
+    padding-left: var(--space-4);
+    border-left: 3px solid var(--color-accent);
+}
+
+.obituary-services-list__label {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+}
+
+.obituary-services-list__datetime {
+    font-size: var(--fs-base);
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+}
+
+.obituary-services-list__location {
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.obituary-detail__family {
+    margin-bottom: var(--space-12);
+}
+
+.obituary-detail__family h2 {
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-3);
+    color: var(--color-ink);
+}
+
+.obituary-detail__family p {
+    font-size: var(--fs-base);
+    line-height: 1.7;
+    color: var(--color-text);
+    max-width: 65ch;
+}
+
+.obituary-detail__share {
+    margin-top: var(--space-16);
+    padding-top: var(--space-12);
+    border-top: 1px solid var(--color-border);
+}
+
+.obituary-detail__share h2 {
+    font-size: var(--fs-xl);
+    margin-bottom: var(--space-4);
+    color: var(--color-ink);
+}
+
+.obituary-detail__share p {
+    font-size: var(--fs-base);
+    line-height: 1.7;
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+    max-width: 65ch;
+}
+
+.obituary-detail__share a {
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid var(--color-border);
+    font-weight: 500;
+}
+
+.obituary-detail__share a:hover {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+}
+
+.obituary-detail__share-actions {
+    display: flex;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-8);
+}
+
+.obituary-detail__back {
+    margin-top: var(--space-8);
+}
+
+.obituary-detail__back a {
+    color: var(--color-accent-dark);
+    font-size: var(--fs-base);
+    border-bottom: none;
+}
+
+.obituary-detail__back a:hover {
+    color: var(--color-primary);
+}
+
+.obituary-detail__missing {
+    max-width: 540px;
+    margin: 0 auto;
+    text-align: center;
+    padding: var(--space-12);
+}
+
+.obituary-detail__missing h1 {
+    font-family: var(--font-display);
+    font-size: var(--fs-2xl);
+    color: var(--color-ink);
+    margin-bottom: var(--space-4);
+}
+
+.obituary-detail__missing p {
+    font-size: var(--fs-base);
+    line-height: 1.7;
+    color: var(--color-text);
+    margin-bottom: var(--space-3);
+}
+
+.obituary-detail__missing a {
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    .nav-toggle { display: block; }
+
+    .nav-menu {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--color-bg);
+        flex-direction: column;
+        gap: 0;
+        border-top: 1px solid var(--color-border);
+        border-bottom: 1px solid var(--color-border);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height var(--transition);
+    }
+
+    .nav-menu.is-open {
+        max-height: 500px;
+    }
+
+    .nav-menu li {
+        border-bottom: 1px solid var(--color-border);
+    }
+    .nav-menu li:last-child { border-bottom: none; }
+
+    .nav-menu a {
+        display: block;
+        padding: var(--space-4) var(--container-padding);
+        border-bottom: none;
+    }
+
+    .hero { padding: var(--space-12) 0 var(--space-16); }
+    .obituaries-recent, .services, .our-family, .locations,
+    .feature-cards-section, .all-faiths, .civic-affiliations,
+    .parishes-served { padding: var(--space-16) 0; }
+
+    .section-heading { font-size: var(--fs-2xl); }
+
+    /* Scenic hero — stack location dock above the centered title;
+       give the overlay header room. */
+    .scenic-hero { min-height: clamp(560px, 90vh, 760px); }
+    .scenic-hero__layout {
+        padding: var(--space-24) 0 var(--space-16);
+        min-height: clamp(560px, 90vh, 760px);
+        gap: var(--space-8);
+    }
+    .scenic-hero__locations {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: var(--space-6);
+        justify-content: center;
+    }
+    .scenic-hero__location-phone { font-size: var(--fs-xl); }
+
+    /* Mobile menu inside the overlay header — dark panel for legibility. */
+    .site-header--overlay .nav-menu {
+        background: rgba(20, 20, 20, 0.94);
+        border-color: rgba(255, 255, 255, 0.15);
+    }
+    .site-header--overlay .nav-menu a { color: #ffffff; }
+
+    /* Mobile: subnav expands inline beneath its parent (no flyout). */
+    .nav-menu__sub {
+        position: static;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+        padding: 0;
+        min-width: 0;
+    }
+    .nav-menu__sub a {
+        padding-left: calc(var(--container-padding) + var(--space-6));
+        font-size: var(--fs-sm);
+        white-space: normal;
+    }
+    .nav-menu__caret { display: none; }
+
+    .obituaries-archive__controls {
+        grid-template-columns: 1fr;
+    }
+
+    .obituary-detail__header {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: var(--space-4);
+    }
+
+    .obituary-detail__portrait {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto;
+    }
+
+    .obituary-detail__portrait--placeholder {
+        font-size: 3rem;
+    }
+
+    .obituary-detail__heading-block h1 {
+        font-size: var(--fs-2xl);
+    }
+
+    .obituary-detail__share-actions .btn {
+        flex: 1 1 auto;
+    }
+}
+
+/* Print: detail page should be readable on paper for families. */
+@media print {
+    .obituary-detail__share,
+    .obituary-detail__back,
+    .obituaries-archive__controls,
+    .obituaries-archive__help { display: none; }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ---------- Print ---------- */
+@media print {
+    .nav-toggle, .hero__actions, .site-footer { display: none; }
+    body { color: black; background: white; }
+    a { color: black; text-decoration: underline; }
+}
+
+
+/* ============================================================
+   UPCOMING SERVICES FEED (homepage + obituaries.html)
+   ============================================================
+   JSON-driven list of services in the next N days (default 7).
+   Default "list" variant (proven on the reference prototype): two-column row
+   per service, date stack on the left, type/name/venue on the
+   right, hairline rules between. No icons, no colored pills —
+   institutional register.
+
+   Flexibility note: prospects can add modifier classes for
+   structural variants (.upcoming-services--cards for a card
+   grid, .upcoming-services--featured for a single hero callout).
+   All styling reads from CSS variables — palette + type vary
+   per prospect via the design tokens at the top of this file.
+   ============================================================ */
+
+.upcoming-services {
+    padding: var(--space-24) 0;
+    background: var(--color-bg);
+}
+
+.upcoming-services__header {
+    margin-bottom: var(--space-12);
+}
+
+.upcoming-services__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--color-border);
+}
+
+.upcoming-services__item {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    padding: var(--space-8) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 640px) {
+    .upcoming-services__item {
+        grid-template-columns: 160px 1fr;
+        gap: var(--space-8);
+        align-items: baseline;
+    }
+}
+
+.upcoming-services__when {
+    display: flex;
+    flex-direction: column;
+}
+
+.upcoming-services__day {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+    margin: 0;
+    font-weight: 500;
+}
+
+.upcoming-services__date {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    color: var(--color-ink);
+    margin: var(--space-1) 0;
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.upcoming-services__time {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--color-text);
+    margin: 0;
+}
+
+.upcoming-services__type {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent-dark);
+    margin: 0 0 var(--space-1) 0;
+    font-weight: 500;
+}
+
+.upcoming-services__name {
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-style: italic;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-2) 0;
+    line-height: 1.3;
+}
+
+.upcoming-services__name-link {
+    color: var(--color-ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--transition);
+}
+
+.upcoming-services__name-link:hover {
+    border-bottom-color: var(--color-accent);
+}
+
+.upcoming-services__venue {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+}
+
+.upcoming-services__notes {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    font-style: italic;
+    margin: var(--space-2) 0 0 0;
+    line-height: 1.5;
+}
+
+.upcoming-services__empty {
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-style: italic;
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: var(--space-12) 0;
+    margin: 0;
+}
+
+.upcoming-services__empty a {
+    color: var(--color-accent-dark);
+    border-bottom: 1px solid currentColor;
+    font-style: normal;
+}
+
+/* ============================================================
+   TESTIMONIALS (homepage)
+   ============================================================
+   JSON-driven list of short reflective family quotes. Default
+   "list" variant (proven on the reference prototype): vertical stack of
+   quotes with hairline rules between, italic display serif for
+   the quote, small caps sans for the attribution. No portraits —
+   institutional register doesn't need decorative faces.
+
+   Flexibility note: prospects can add modifier classes for
+   structural variants (.testimonials--cards for a card grid
+   with portraits, .testimonials--rotation for a single
+   auto-cycling quote). All styling reads from CSS variables.
+   ============================================================ */
+
+.testimonials {
+    padding: var(--space-24) 0;
+    background: var(--color-bg-elevated);
+}
+
+.testimonials__header {
+    margin-bottom: var(--space-12);
+    text-align: center;
+}
+
+.testimonials__list {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 50rem;
+}
+
+.testimonials__item {
+    padding: var(--space-12) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.testimonials__item:last-child {
+    border-bottom: none;
+}
+
+.testimonials__quote {
+    margin: 0 0 var(--space-4) 0;
+    padding: 0;
+    border: none;
+}
+
+.testimonials__quote p {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-xl);
+    line-height: 1.5;
+    color: var(--color-ink);
+    margin: 0;
+    text-align: center;
+}
+
+.testimonials__attribution {
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    text-align: center;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.testimonials__empty {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: var(--fs-lg);
+    color: var(--color-text-muted);
+    text-align: center;
+    padding: var(--space-12) 0;
+    margin: 0;
+}
+
+
+/* ============================================================
+   PREVIEW BANNER  --  REMOVE BEFORE GOING LIVE
+   ============================================================
+   Pinned to the top of every page while the site is in
+   preview/staging on a *.workers.dev URL. Anyone who lands
+   on the site immediately sees that it is NOT the official
+   funeral home website, with the real funeral home phone
+   number to call instead.
+
+   When the site goes live on the funeral homes real domain,
+   delete this entire CSS block AND remove the .preview-banner
+   div from every HTML file (see PRELAUNCH-CHECKLIST.md).
+
+   PROSPECTS WITH UTILITY-BAR (e.g. the reference prototype): if the
+   prototype adds a sticky `.utility-bar` above the hero,
+   ALSO add an override that bumps `.utility-bar` top by
+   --preview-banner-h, and update the .site-header--overlay
+   override below to use
+   `calc(var(--preview-banner-h) + var(--utility-bar-h))`.
+   ============================================================ */
+:root {
+    --preview-banner-h: 52px;   /* desktop: text fits in one line */
+}
+
+@media (max-width: 700px) {
+    :root {
+        --preview-banner-h: 88px;   /* tablet/mobile: text wraps to 2-3 lines */
+    }
+}
+
+.preview-banner {
+    background: #fff8c5;
+    color: #5c3c00;
+    border-bottom: 2px solid #d4a72c;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    height: var(--preview-banner-h);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    box-sizing: border-box;
+}
+
+@media (max-width: 700px) {
+    .preview-banner { font-size: 0.78rem; }
+}
+
+.preview-banner__text {
+    max-width: 60rem;
+    margin: 0 auto;
+}
+
+.preview-banner__text strong {
+    font-weight: 600;
+}
+
+.preview-banner__phone {
+    color: #5c3c00;
+    text-decoration: underline;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.preview-banner__phone:hover {
+    color: #2a1a00;
+}
+
+/* Push the rest of the layout down by the banner's height so
+   nothing sits behind the fixed banner. */
+body {
+    padding-top: var(--preview-banner-h);
+}
+
+/* The fixed overlay site-header normally sits at top: 0 in this
+   base-website (no utility-bar). Bump it down by the banner
+   height so it sits just below the banner. */
+.site-header--overlay {
+    top: var(--preview-banner-h) !important;
+}

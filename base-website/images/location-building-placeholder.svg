@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for funeral home building exterior photo">
+  <defs>
+    <linearGradient id="bldgSky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#cdcabb"/>
+      <stop offset="1" stop-color="#a8a596"/>
+    </linearGradient>
+    <linearGradient id="bldgFacade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#86655a"/>
+      <stop offset="1" stop-color="#5a4339"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#bldgSky)"/>
+  <rect x="0" y="320" width="640" height="80" fill="#54584c"/>
+  <rect x="120" y="160" width="400" height="180" fill="url(#bldgFacade)"/>
+  <polygon points="120,160 320,90 520,160" fill="#3a2a23"/>
+  <g fill="#1f1813" opacity="0.85">
+    <rect x="180" y="200" width="48" height="68"/>
+    <rect x="252" y="200" width="48" height="68"/>
+    <rect x="340" y="200" width="48" height="68"/>
+    <rect x="412" y="200" width="48" height="68"/>
+    <rect x="296" y="265" width="48" height="75"/>
+  </g>
+  <text x="320" y="370" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#ffffff" opacity="0.75" letter-spacing="0.04em">Placeholder — replace with building exterior photo</text>
+</svg>

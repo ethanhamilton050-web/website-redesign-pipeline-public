@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for grief support feature card image">
+  <defs>
+    <linearGradient id="f1Sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bcb6a4"/>
+      <stop offset="1" stop-color="#8c8676"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#f1Sky)"/>
+  <g fill="#3d4338" opacity="0.55">
+    <ellipse cx="160" cy="370" rx="220" ry="40"/>
+    <ellipse cx="500" cy="380" rx="280" ry="44"/>
+  </g>
+  <g fill="#1f261d" opacity="0.78">
+    <path d="M 80 280 Q 110 220 140 280 Z"/>
+    <path d="M 200 270 Q 230 200 260 270 Z"/>
+    <path d="M 320 280 Q 350 215 380 280 Z"/>
+    <path d="M 440 270 Q 470 195 500 270 Z"/>
+    <path d="M 560 280 Q 590 220 620 280 Z"/>
+  </g>
+  <text x="320" y="200" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#ffffff" opacity="0.78">Placeholder — feature card 1</text>
+  <text x="320" y="226" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#ffffff" opacity="0.6" letter-spacing="0.1em">grief support · quiet natural scene</text>
+</svg>

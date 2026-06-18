@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder for plan-ahead feature card image">
+  <defs>
+    <linearGradient id="f2Bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8cfbb"/>
+      <stop offset="1" stop-color="#a8a08c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="url(#f2Bg)"/>
+  <rect x="60" y="240" width="520" height="80" fill="#6a503e" opacity="0.85"/>
+  <rect x="60" y="320" width="520" height="40" fill="#4d3829" opacity="0.9"/>
+  <rect x="240" y="180" width="160" height="80" fill="#f1ead7" opacity="0.95" rx="2"/>
+  <rect x="248" y="190" width="144" height="2" fill="#a8a08c"/>
+  <rect x="248" y="200" width="120" height="2" fill="#a8a08c"/>
+  <rect x="248" y="210" width="132" height="2" fill="#a8a08c"/>
+  <rect x="248" y="220" width="100" height="2" fill="#a8a08c"/>
+  <text x="320" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="18" fill="#3d2e23" opacity="0.78">Placeholder — feature card 2</text>
+  <text x="320" y="186" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#3d2e23" opacity="0.6" letter-spacing="0.1em">plan ahead · table, notebook, hands at rest</text>
+</svg>
