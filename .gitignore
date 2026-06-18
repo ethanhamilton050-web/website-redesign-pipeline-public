@@ -1,103 +1,54 @@
-# =============================================================
-# funeral-home-pipeline — .gitignore
-# =============================================================
+# ============================================================
+#  Hardened .gitignore — applied to every public repo on each
+#  publish run. Blocks secrets, credentials, databases, and any
+#  real input/output data from ever being committed.
+# ============================================================
 
-# --- Per-prospect deploy repos -------------------------------
-# Each prospect's prototype is its own git repo, separately
-# deployed to Cloudflare Pages/Workers and backed up via its own
-# *.workers.dev / *.pages.dev deploy + GitHub repo. Don't track
-# them here (avoids nested-git confusion + heavy image blobs).
-# NOTE: glob widened to 03-prototype* / 04-final-build* so that
-# archived variants (03-prototype-archived-v1, -v2, ...) are also
-# excluded — the old "03-prototype/" rule missed those.
-prospects/*/03-prototype/
-prospects/*/03-prototype*/
-prospects/*/04-final-build/
-prospects/*/04-final-build*/
-
-# Claude Code local settings + worktrees (machine-specific
-# permissions, hooks, and 24 prunable git worktrees ~19M).
-# To share Claude settings, move keys into a tracked file under docs/.
-.claude/
-
-# --- Local-only env / secrets (never commit) -----------------
+# Secrets / credentials
 .env
 .env.*
 !.env.example
-.dev.vars
-.dev.vars.*
-!.dev.vars.example
-
-# Credentials / keys / tokens (defensive — none present today)
 *.pem
 *.key
 *.p12
 *.pfx
-*.crt
+*.keystore
+*.jks
 id_rsa
 id_rsa.*
-*credentials*
-*secret*.json
+*credential*
+*secret*
 *.token
-
-# Local databases (defensive)
-*.db
-*.sqlite
-*.sqlite3
-
-# --- Node (defensive — pipeline/scripts may add deps) --------
-node_modules/
-npm-debug.log*
-yarn-error.log*
-package-lock.json
-
-# Cloudflare local dev (if wrangler is ever used)
-.wrangler/
-
-# --- Logs ----------------------------------------------------
-*.log
-
-# --- OS / shell junk -----------------------------------------
-.DS_Store
-Thumbs.db
-desktop.ini
-ehthumbs.db
-$RECYCLE.BIN/
-
-# --- Editor / IDE --------------------------------------------
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
-.history/
-
-# --- OneDrive sync artifacts ---------------------------------
-.tmp.driveupload
-.tmp.drivedownload
-# ---- public-release safety (added during scrub) ----
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.p12
 secrets/
-data/
+
+# Databases / data dumps
 *.db
 *.sqlite
 *.sqlite3
-__pycache__/
-*.pyc
-.venv/
-venv/
-.pytest_cache/
-.claude/
-# input/output may hold real member or personal data
+data/
+
+# Real input / output documents (may contain member or personal data)
 input/*
 !input/README.md
 output/*
 !output/.gitkeep
 !output/.gitignore
-# job-search personal profile (keep the sample profile.json, ignore a real one)
+
+# Personal job-search profile (the sample profile.json is committed; a real one is not)
 profile.local.json
+
+# Python / tooling cruft
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.claude/
