@@ -148,6 +148,112 @@ What pages are missing that families would expect:
 
 ---
 
+## 4.5. Full Site Contents Inventory
+
+Don't stop at the nav. Walk every internal link to depth 2-3, follow every dropdown, fetch every sub-page. Then run `site:[domain]` and `site:[domain] filetype:pdf` on Google to surface orphaned pages and PDFs. Funeral home sites typically have 25-40 pages nested under dropdowns, half of which never appear in the top nav. Goal: "Claude has read the whole site," not "Claude has read the homepage."
+
+A flat URL list with one-line descriptions per URL lives in the sibling artifact `01a-site-map.md` — the operator scans that before the brief step. This section captures the substance.
+
+### PDFs
+
+| Filename | URL | What it is | Date if shown |
+|---|---|---|---|
+| | | | |
+
+Common funeral-home PDFs to look for: FTC General Price List (the home isn't required to publish it online but it IS required to disclose how families can obtain it; if it's quietly published as a PDF, that's a major find), casket / outer-burial-container price list, veterans benefits guide, pre-need contract sample, grief handouts, "what to bring" checklists, newcomer family guide. PDFs are sometimes orphaned (not linked from any visible page) but operationally important — `site:[domain] filetype:pdf` surfaces them.
+
+### Photos & galleries (asset reuse inventory)
+
+Inventory every photo on the site as a *reusable asset*, not for design assessment (that's §5). Many existing sites have building photos, chapel interiors, founder archival, or staff portraits already captured — the redesign can reuse them rather than wait on an operator photo shoot.
+
+| Photo | URL on site | Role | Reusable? |
+|---|---|---|---|
+| | | (building exterior / chapel interior / founder archival / staff headshot / decedent portrait / generic stock) | yes / yes-with-permission / no |
+
+### Embedded media
+
+- Tribute / memorial videos hosted on-site or third-party
+- Livestream / webcast platform if used (BoxCast, Tribucast, OneRoom, Zoom, etc.)
+- Virtual tour, if any
+- Map embeds — capture WHICH cemeteries / partners the pin labels reveal (often hidden inside the embed source even when not visible in the body copy)
+- Other iframe content (Facebook feed, Instagram feed, weather widget, etc.)
+
+### Sub-page content depth
+
+For each nav category with a dropdown, fetch every sub-page and summarize the substantive content. Don't write "11 grief-support pages" — list them with a one-line description each. **For local-services directories, capture real names + addresses + phone numbers** — that data feeds directly into the new prototype's `.directory-grid` cards (per `build prototype` step 9).
+
+- **Grief support sub-pages:** [list with one-line summary each]
+- **Planning / pre-need sub-pages:** [list]
+- **Local services — Hotels:** [name, address, phone, one-line note for each]
+- **Local services — Restaurants:** [name, address, phone, one-line note for each]
+- **Local services — Florists / gifts:** [name, address, phone, one-line note for each]
+- **Local services — Monument dealers:** [list if present]
+- **Cemeteries served:** [name + denominational note]
+- **Parishes / synagogues / mosques / churches with explicit relationship:** [list — the home sometimes names "we work closely with"]
+- **FAQ items:** [list with the actual questions]
+- **What-to-bring / what-to-expect / first-time-visitor guidance:** [capture verbatim — usually the most useful existing copy to paraphrase forward]
+
+### Forms
+
+| Form | URL | Fields collected | Where submissions go | Sensitive data flag |
+|---|---|---|---|---|
+| | | | (email to FH / third-party CRM / unknown) | (SSN / DOB / medical = compliance concern per hard rules) |
+
+### Vendor & credential badges
+
+| Badge | What it claims | Verified against member directory? |
+|---|---|---|
+| | (NFDA, state FDA, county FDA, ICCFA, BBB, FDLIC, etc.) | yes / no / pending |
+
+Cross-check before using any badge in the redesign — the hard rule is we never claim certifications the home doesn't actually hold.
+
+### Social presence
+
+| Platform | URL | Last post (rough) | Frequency | Tone |
+|---|---|---|---|---|
+| | | | (daily / weekly / monthly / dormant) | (operator-warm / agency-managed corporate / mixed) |
+
+Note specifically whether obituaries cross-post (the most common pattern for funeral homes) and whether the home posts community events, condolences, or staff content.
+
+### Obituary archive depth
+
+- **Platform:** (Tribute Archive / Tukios / FrontRunner / CFS / own-built / none)
+- **Earliest obituary date:**
+- **Latest obituary date:**
+- **Rough total count:**
+- **Photo coverage:** approx % with a portrait
+- **Tribute-video coverage:** approx % with a video
+- **Search / filter features:** (by name / by year / by service date / none)
+- **Condolences / guestbook:** (open / login-only / disabled)
+
+### Stated service area (as the home describes itself)
+
+- **Cities / towns the home lists in its footer or About page:**
+- **Self-described catchment notes:** ("serving X since 19YY," "preferred provider for [parish]," "fourth-generation," etc.)
+
+### Orphaned / indexed pages
+
+Compare the `site:[domain]` Google index to the nav-discoverable page list. Indexed-but-unlinked pages are often valuable institutional content (old newsletters, archived community events, historic founder pages, prior staff bios) that the operator may want to preserve in the redesign.
+
+- **Indexed but not linked from nav:**
+
+### News / blog / events
+
+- **News or blog posts:** [list with date + title]
+- **Annual events the home runs:** (annual remembrance day / holiday memorial / tree-lighting / Memorial Day service / etc.)
+- **Community sponsorships visible on the site:**
+
+### Vendor stack
+
+- **CMS:** (FuneralTech / FuneralOne / CFS / FrontRunner Professional / Squarespace / WordPress / custom / unknown)
+- **Obituary platform:** (Tribute Archive / Tukios / FrontRunner / CFS / own / none)
+- **Flower partner integration:** (FTD / 1-800-Flowers / local florist link / none)
+- **Webcast / livestream provider:**
+- **Payment processor visible:** (none / Stripe / PayPal / vendor-bundled)
+- **Analytics detected:** (Google Analytics / vendor-bundled / none detected)
+
+---
+
 ## 5. Design Assessment
 
 - **Visual age:** (looks like 2005 / 2010 / 2015 / current)
